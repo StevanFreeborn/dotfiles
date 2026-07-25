@@ -20,7 +20,7 @@
   "showFeedbackSurvey": false,
   "showTips": false,
   "trustedWorkspaces": [
-    "C:\\Users\\sfree"
+    "C:\\Users\\sfree\\**"
   ],
   "verbosity": "low"
 }
