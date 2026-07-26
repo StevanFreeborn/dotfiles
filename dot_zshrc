@@ -69,3 +69,7 @@ alias fromjson='python3 -m json.tool'
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 export PYTHONIOENCODING="utf-8"
 
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/stevan/.local/bin:$PATH"
