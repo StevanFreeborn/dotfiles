@@ -58,6 +58,7 @@ alias acnvp='function _acnvp() { git add . && git commit --no-verify -am "$1" &&
 
 # Neovim
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
+export PATH="$PATH:$HOME/.local/share/nvim/mason/bin"
 alias nvimconfig='cd $HOME/.config/nvim'
 alias editnvim='cd $HOME/.config/nvim && nvim'
 
