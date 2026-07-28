@@ -5,22 +5,12 @@
   "enableTelemetry": false,
   "model": "Gemini 3.6 Flash (Medium)",
   "permissions": {
-    "allow": [
-      "read_file(*)",
-      "read_url(*)"
-    ],
-    "deny": [
-      "write_file(*)",
-      "command(*)",
-      "execute_url(*)",
-      "mcp(*)"
-    ]
+    "allow": ["read_file(*)", "read_url(*)"],
+    "deny": ["write_file(*)", "command(*)", "execute_url(*)", "mcp(*)"]
   },
   "runningLightSpeed": "fast",
   "showFeedbackSurvey": false,
   "showTips": false,
-  "trustedWorkspaces": [
-    "C:\\Users\\sfree"
-  ],
+  "trustedWorkspaces": ["C:/Users/sfree", "c:/users/sfree", "C:\\Users\\sfree"],
   "verbosity": "low"
 }
