@@ -30,4 +30,4 @@ python3
 openssh-client
 
 # Termato dep
-libasound2
+libasound2t64
