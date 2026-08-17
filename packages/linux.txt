@@ -9,6 +9,7 @@ git
 jq
 unzip
 zip
+ffmpeg
 
 # Shell
 zsh
