@@ -10,6 +10,7 @@ jq
 unzip
 zip
 ffmpeg
+imagemagick
 
 # Shell
 zsh

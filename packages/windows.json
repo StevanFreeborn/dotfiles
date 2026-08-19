@@ -52,7 +52,8 @@
         { "PackageIdentifier": "Streamlink.Streamlink" },
         { "PackageIdentifier": "ajeetdsouza.zoxide" },
         { "PackageIdentifier": "Canonical.Ubuntu" },
-        { "PackageIdentifier": "Gyan.FFmpeg" }
+        { "PackageIdentifier": "Gyan.FFmpeg" },
+        { "PackageIdentifier": "ImageMagick.ImageMagick" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",
