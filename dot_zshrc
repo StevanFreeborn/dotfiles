@@ -73,3 +73,6 @@ export PYTHONIOENCODING="utf-8"
 
 # Added by Antigravity CLI installer
 export PATH="/home/stevan/.local/bin:$PATH"
+
+# opencode
+export PATH=/home/stevan/.opencode/bin:$PATH
