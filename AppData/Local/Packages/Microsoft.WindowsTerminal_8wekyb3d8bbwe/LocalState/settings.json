@@ -212,7 +212,6 @@
                 "face": "CaskaydiaCove Nerd Font Mono"
             },
             "intenseTextStyle": "all",
-            "opacity": 0,
             "unfocusedAppearance": 
             {
                 "background": "#1B1B1B"
@@ -247,6 +246,7 @@
                 "hidden": false,
                 "icon": "ms-appx:///ProfileIcons/{9acb9455-ca41-5af7-950f-6bca1bc9722f}.png",
                 "name": "Ubuntu",
+                "opacity": 100,
                 "source": "CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc",
                 "startingDirectory": "~"
             },
@@ -255,7 +255,8 @@
                 "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
                 "hidden": false,
                 "intenseTextStyle": "none",
-                "name": "Command Prompt"
+                "name": "Command Prompt",
+                "opacity": 100
             },
             {
                 "bellStyle": "none",
