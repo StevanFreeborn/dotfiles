@@ -18,15 +18,6 @@
         {
             "command": 
             {
-                "action": "splitPane",
-                "split": "auto",
-                "splitMode": "duplicate"
-            },
-            "id": "User.splitPane.A6751878"
-        },
-        {
-            "command": 
-            {
                 "action": "resizePane",
                 "direction": "left"
             },
@@ -39,10 +30,11 @@
         {
             "command": 
             {
-                "action": "moveFocus",
-                "direction": "left"
+                "action": "splitPane",
+                "split": "auto",
+                "splitMode": "duplicate"
             },
-            "id": "User.moveFocus.left"
+            "id": "User.splitPane.A6751878"
         },
         {
             "command": "toggleFocusMode",
@@ -52,17 +44,17 @@
             "command": 
             {
                 "action": "moveFocus",
-                "direction": "down"
+                "direction": "left"
             },
-            "id": "User.moveFocus.down"
+            "id": "User.moveFocus.left"
         },
         {
             "command": 
             {
-                "action": "resizePane",
-                "direction": "right"
+                "action": "moveFocus",
+                "direction": "down"
             },
-            "id": "User.resizePane.right"
+            "id": "User.moveFocus.down"
         },
         {
             "command": 
@@ -83,18 +75,18 @@
         {
             "command": 
             {
-                "action": "moveFocus",
+                "action": "resizePane",
                 "direction": "right"
             },
-            "id": "User.moveFocus.right"
+            "id": "User.resizePane.right"
         },
         {
             "command": 
             {
-                "action": "resizePane",
-                "direction": "down"
+                "action": "moveFocus",
+                "direction": "right"
             },
-            "id": "User.resizePane.down"
+            "id": "User.moveFocus.right"
         },
         {
             "command": 
@@ -107,6 +99,14 @@
         {
             "command": "closePane",
             "id": "User.closePane"
+        },
+        {
+            "command": 
+            {
+                "action": "resizePane",
+                "direction": "down"
+            },
+            "id": "User.resizePane.down"
         },
         {
             "command": 
@@ -127,28 +127,28 @@
     "keybindings": 
     [
         {
-            "id": "Terminal.ToggleFocusMode",
-            "keys": "alt+z"
-        },
-        {
             "id": "User.copy.644BA8F2",
             "keys": "ctrl+c"
         },
         {
-            "id": "User.find",
-            "keys": "ctrl+shift+f"
+            "id": "Terminal.ToggleFocusMode",
+            "keys": "alt+z"
         },
         {
             "id": "User.paste",
             "keys": "ctrl+v"
         },
         {
-            "id": "User.moveFocus.up",
-            "keys": "alt+k"
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
         },
         {
             "id": "User.splitPane.A6751878",
             "keys": "alt+shift+d"
+        },
+        {
+            "id": "User.moveFocus.up",
+            "keys": "alt+k"
         },
         {
             "id": "User.moveFocus.left",
@@ -234,7 +234,7 @@
                 "hidden": false,
                 "icon": "\u2328\ufe0f",
                 "name": "PowerShell",
-                "opacity": 50,
+                "opacity": 100,
                 "padding": "7",
                 "source": "Windows.Terminal.PowershellCore",
                 "tabTitle": "terminal"
