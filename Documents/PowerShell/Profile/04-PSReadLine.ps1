@@ -2,8 +2,9 @@ using namespace System.Management.Automation
 using namespace System.Management.Automation.Language
 
 if (Get-Command Set-PSReadLineOption -ErrorAction SilentlyContinue) {
-    # Set EditMode Windows first to ensure all subsequent registrations target the correct keymap
-    Set-PSReadLineOption -EditMode Windows
+    Set-PSReadLineOption -EditMode vi
+    Set-PSReadLineOption -ViModeIndicator Cursor
+    Set-PSReadLineOption -BellStyle None
 
     # Searching for commands with up/down arrow is really handy.
     Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
