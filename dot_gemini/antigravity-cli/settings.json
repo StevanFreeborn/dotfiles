@@ -1,9 +1,10 @@
 {
+  "agentMode": "plan",
   "allowNonWorkspaceAccess": true,
   "altScreenMode": "always",
+  "colorScheme": "dark",
   "editor": "nvim",
-  "enableTelemetry": false,
-  "model": "Gemini 3.6 Flash (Medium)",
+  "model": "Gemini 3.8 Flash (Low)",
   "permissions": {
     "allow": [
       "read_file(*)",
@@ -22,7 +23,8 @@
   "trustedWorkspaces": [
     "C:/Users/sfree",
     "c:/users/sfree",
-    "C:\\Users\\sfree"
+    "C:\\Users\\sfree",
+    "/home/stevan"
   ],
   "verbosity": "low"
 }

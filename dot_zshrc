@@ -76,3 +76,4 @@ export PATH="/home/stevan/.local/bin:$PATH"
 
 # opencode
 export PATH=/home/stevan/.opencode/bin:$PATH
+. "/home/stevan/.deno/env"

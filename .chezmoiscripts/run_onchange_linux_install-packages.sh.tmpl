@@ -202,6 +202,25 @@ else
     echo "==> Docker already installed"
 fi
 
+if ! command -v deno &>/dev/null; then
+    echo "==> Installing Deno..."
+    curl -fsSL https://deno.land/install.sh | sh -s -- -y
+    echo 'export DENO_INSTALL="$HOME/.deno"' >> "$HOME/.zshenv"
+    echo 'export PATH="$DENO_INSTALL/bin:$PATH"' >> "$HOME/.zshenv"
+else
+    echo "==> Deno already installed"
+fi
+
+# --- yt-dlp ---
+if ! command -v yt-dlp &>/dev/null; then
+    echo "==> Installing yt-dlp standalone binary..."
+    sudo curl -fsSL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+    sudo chmod a+rx /usr/local/bin/yt-dlp
+else
+    echo "==> yt-dlp already installed, checking for updates..."
+    sudo yt-dlp -U || true
+fi
+
 # --- .NET SDK (8 + 10) ---
 # Uses Microsoft's official dotnet-install.sh script
 DOTNET_INSTALL_DIR="$HOME/.dotnet"
