@@ -1,3 +1,6 @@
+Host *
+     AddKeysToAgent             yes
+
 Host bit_bastion
      HostName           	ssh.steva.nz
      User               	stevan
