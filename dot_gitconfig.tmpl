@@ -1,17 +1,26 @@
 [init]
-	defaultBranch = main
+  defaultBranch = main
+
 [user]
-	name = {{ .name }}
-	email = {{ .email }}
+  name = {{ .name }}
+  email = {{ .email }}
+
 [push]
-	autoSetupRemote = true
+  autoSetupRemote = true
+
 [core]
-	editor = nvim -f
+  editor = nvim -f
+
 [alias]
   acp = "! acp() { git add . && git commit -am \"$1\" && git push ; } ; acp"
   acnvp = "! acnvp() { git add . && git commit --no-verify -am \"$1\" && git push ; } ; acnvp"
+
 [submodule]
-	recurse = true
+  recurse = true
+
 [advice]
-	ignoredHook = false
+  ignoredHook = false
+
+[pull]
+  rebase = true
 
