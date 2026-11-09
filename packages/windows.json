@@ -53,6 +53,8 @@
         { "PackageIdentifier": "ajeetdsouza.zoxide" },
         { "PackageIdentifier": "Canonical.Ubuntu" },
         { "PackageIdentifier": "Gyan.FFmpeg" },
+        { "PackageIdentifier": "EarendilWorks.pi" },
+        { "PackageIdentifier": "Anomaly.OpenCode" },
         { "PackageIdentifier": "ImageMagick.ImageMagick" }
       ],
       "SourceDetails": {

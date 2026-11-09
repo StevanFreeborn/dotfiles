@@ -4,8 +4,6 @@
 
 Managed with **[chezmoi](https://www.chezmoi.io/)** — cross-platform, idempotent, with native [Bitwarden](https://bitwarden.com/) secret integration.
 
----
-
 ## What's managed
 
 | Config                 | Windows path                                                         | Linux path                                             |
@@ -21,8 +19,6 @@ Managed with **[chezmoi](https://www.chezmoi.io/)** — cross-platform, idempote
 | Oh My Posh theme       | `~/.config/oh-my-posh/theme.omp.json`                                | N/A (Windows only)                                     |
 | WSL config             | `~/.wslconfig`                                                       | N/A                                                    |
 
----
-
 ## Prerequisites
 
 Before running bootstrap, complete these **one-time manual steps**:
@@ -31,8 +27,6 @@ Before running bootstrap, complete these **one-time manual steps**:
 2. **Import SSH private keys** into Bitwarden as Secure Notes (see [Storing SSH keys in Bitwarden](#storing-ssh-keys-in-bitwarden))
 
 Everything else — installing chezmoi, Bitwarden CLI, logging in, and applying the dotfiles — is handled by the bootstrap script.
-
----
 
 ## Source of truth
 
@@ -44,8 +38,6 @@ The primary repo lives on a self-hosted Gitea server and is mirrored to GitHub:
 | **Mirror (GitHub)** | `https://github.com/StevanFreeborn/dotfiles`   |
 
 Push changes to Gitea — GitHub is updated automatically via push mirroring.
-
----
 
 ## Fresh machine setup
 
@@ -170,8 +162,6 @@ pointing at [github.com/StevanFreeborn/nvim-config](https://github.com/StevanFre
 - **To pull latest nvim config:** `chezmoi update` (refreshes weekly automatically, or on every apply if within the refresh window)
 - **External definition:** `.chezmoiexternal.toml.tmpl`
 
----
-
 ## Package management
 
 ### Windows
@@ -187,8 +177,6 @@ To add a new package:
 ### Linux
 
 Apt packages are listed in [`packages/linux.txt`](packages/linux.txt). Additional tools (Go, Rust, NVM, Neovim, etc.) are installed via the [`run_onchange_linux_install-packages.sh.tmpl`](.chezmoiscripts/run_onchange_linux_install-packages.sh.tmpl) script.
-
----
 
 ## Secret management
 
@@ -225,8 +213,6 @@ chezmoi templates can pull values from Bitwarden:
 {{ (bitwardenFields "My Item").custom_field.value }}
 ```
 
----
-
 ## Platform notes
 
 ### Windows + WSL
@@ -249,8 +235,6 @@ wsl --shutdown
 The theme file lives at `~/.config/oh-my-posh/theme.omp.json` on Windows. The PowerShell profile references this path.
 
 To change the theme, edit `dot_config/oh-my-posh/theme.omp.json` in the chezmoi source and apply.
-
----
 
 ## Troubleshooting
 

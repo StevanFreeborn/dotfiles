@@ -1,7 +1,10 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "~/.config/opencode/AGENTS.md"
+  ],
   "permission": {
-    "edit": "deny",
+    "edit": "allow",
     "read": {
       "*": "allow",
       "*.env": "deny",
@@ -13,15 +16,7 @@
     "lsp": "allow",
     "webfetch": "allow",
     "websearch": "allow",
-    "bash": {
-      "*": "deny",
-      "git status*": "allow",
-      "git log*": "allow",
-      "git diff*": "allow",
-      "git show*": "allow",
-      "git branch*": "allow",
-      "git blame*": "allow"
-    },
+    "bash": "allow",
     "external_directory": {
       "~/**": "allow"
     }

@@ -177,9 +177,9 @@ else
 fi
 
 # --- Antigravity CLI ---
-if ! command -v antigravity &>/dev/null; then
+if ! command -v agy &>/dev/null && [ ! -x "$HOME/.local/bin/agy" ]; then
     echo "==> Installing Antigravity CLI..."
-    curl -fsSL https://antigravity.google/cli/install.sh | bash
+    bash -c "$(curl -fsSL https://antigravity.google/cli/install.sh)"
 else
     echo "==> Antigravity CLI already installed"
 fi
@@ -190,6 +190,22 @@ if ! command -v termato &>/dev/null; then
     curl --proto '=https' --tlsv1.2 -LsSf https://github.com/StevanFreeborn/termato/releases/latest/download/termato-installer.sh | sh
 else
     echo "==> termato already installed"
+fi
+
+# --- Pi coding agent ---
+if ! command -v pi &>/dev/null; then
+    echo "==> Installing Pi coding agent..."
+    curl -fsSL https://pi.dev/install.sh | bash
+else
+    echo "==> Pi coding agent already installed"
+fi
+
+# --- OpenCode ---
+if ! command -v opencode &>/dev/null && [ ! -x "$HOME/.opencode/bin/opencode" ]; then
+    echo "==> Installing OpenCode..."
+    bash -c "$(curl -fsSL https://opencode.ai/install)"
+else
+    echo "==> OpenCode already installed"
 fi
 
 # --- Docker ---

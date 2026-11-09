@@ -116,7 +116,7 @@ Write-Host "==> Installing manual (non-winget) packages..." -ForegroundColor Cya
 Install-GitHubBinary -Name "watchexec" -Repo "watchexec/watchexec" -AssetPattern "*x86_64-pc-windows-msvc.zip"
 
 # Antigravity CLI — https://antigravity.google/cli/
-if (-not (Get-Command antigravity -ErrorAction SilentlyContinue)) {
+if (-not (Get-Command agy -ErrorAction SilentlyContinue) -and -not (Test-Path "$LocalBin\agy.exe")) {
     Write-Host "  Installing Antigravity CLI..." -NoNewline
     try {
         irm https://antigravity.google/cli/install.ps1 | iex
@@ -139,4 +139,17 @@ if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
     }
 } else {
     Write-Host "  termato already installed" -ForegroundColor DarkGray
+}
+
+# Pi coding agent — https://pi.dev
+if (-not (Get-Command pi -ErrorAction SilentlyContinue)) {
+    Write-Host "  Installing Pi coding agent..." -NoNewline
+    try {
+        irm https://pi.dev/install.ps1 | iex
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+    }
+} else {
+    Write-Host "  Pi coding agent already installed" -ForegroundColor DarkGray
 }

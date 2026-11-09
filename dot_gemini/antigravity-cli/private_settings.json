@@ -7,11 +7,13 @@
   "model": "Gemini 3.8 Flash (Low)",
   "permissions": {
     "allow": [
+      "command(*)",
+      "edit_file(*)",
       "read_file(*)",
-      "read_url(*)"
+      "read_url(*)",
+      "write_file(*)"
     ],
     "deny": [
-      "command(*)",
       "execute_url(*)",
       "mcp(*)"
     ]
