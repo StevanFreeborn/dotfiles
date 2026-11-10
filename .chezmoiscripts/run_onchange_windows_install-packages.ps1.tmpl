@@ -140,16 +140,3 @@ if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
 } else {
     Write-Host "  termato already installed" -ForegroundColor DarkGray
 }
-
-# Pi coding agent — https://pi.dev
-if (-not (Get-Command pi -ErrorAction SilentlyContinue)) {
-    Write-Host "  Installing Pi coding agent..." -NoNewline
-    try {
-        irm https://pi.dev/install.ps1 | iex
-        Write-Host " done" -ForegroundColor Green
-    } catch {
-        Write-Host " FAILED: $_" -ForegroundColor Red
-    }
-} else {
-    Write-Host "  Pi coding agent already installed" -ForegroundColor DarkGray
-}
