@@ -17,10 +17,11 @@
   "window.openWithoutArgumentsInNewWindow": "off",
   "javascript.updateImportsOnFileMove.enabled": "always",
   "terminal.integrated.profiles.windows": {
+    "PowerShell": null,
     "PowerShell 7": {
       "path": "${env:LOCALAPPDATA}\\Programs\\PowerShell\\7\\pwsh.exe",
       "icon": "terminal-powershell",
-      "args": ["-NoLogo", "-NoProfile"]
+      "args": ["-NoLogo"]
     },
     "Command Prompt": {
       "path": [
