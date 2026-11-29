@@ -18,9 +18,9 @@
   "javascript.updateImportsOnFileMove.enabled": "always",
   "terminal.integrated.profiles.windows": {
     "PowerShell": {
-      "source": "PowerShell",
+      "path": "${env:LOCALAPPDATA}\\Programs\\PowerShell\\7\\pwsh.exe",
       "icon": "terminal-powershell",
-      "args": ["-nologo"]
+      "args": ["-NoLogo", "-NoProfile"]
     },
     "Command Prompt": {
       "path": [
