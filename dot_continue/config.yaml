@@ -1,0 +1,20 @@
+name: Zephyrus
+version: 0.0.1
+schema: v1
+
+models:
+  - name: Qwen2.5 Coder 7B
+    provider: ollama
+    model: qwen2.5-coder:7b
+    apiBase: http://zephyrus.freeborn.cloud:11434
+    roles:
+      - autocomplete
+    defaultCompletionOptions:
+      keepAlive: 900
+    autocompleteOptions:
+      maxPromptTokens: 1024
+      debounceDelay: 600
+      modelTimeout: 8
+      maxSuffixPercentage: 0.2
+      prefixPercentage: 0.3
+      onlyMyCode: true

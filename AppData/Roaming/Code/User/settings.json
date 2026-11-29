@@ -79,7 +79,8 @@
   "liveServer.settings.donotVerifyTags": true,
   "editor.accessibilitySupport": "off",
   "vsicons.dontShowNewVersionMessage": true,
-  "editor.inlineSuggest.enabled": true,
+  "editor.inlineSuggest.enabled": false,
+  "continue.enableTabAutocomplete": true,
   "github.copilot.advanced": {},
   "github.copilot.enable": {
     "*": false,

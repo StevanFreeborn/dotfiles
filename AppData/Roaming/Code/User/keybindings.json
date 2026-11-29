@@ -97,5 +97,10 @@
   {
     "key": "ctrl+f4",
     "command": "-workbench.action.closeActiveEditor"
+  },
+  {
+    "key": "alt+y",
+    "command": "continue.forceAutocomplete",
+    "when": "editorTextFocus && !editorReadonly"
   }
 ]
