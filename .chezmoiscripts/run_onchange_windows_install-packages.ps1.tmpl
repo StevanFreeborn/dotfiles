@@ -57,6 +57,55 @@ Write-Host ""
 Write-Host "==> Package install complete: $installed installed, $skipped already present, $failed failed" -ForegroundColor Cyan
 
 # =============================================================================
+# npm global packages
+# =============================================================================
+
+Write-Host ""
+Write-Host "==> Installing npm global packages..." -ForegroundColor Cyan
+
+if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
+    Write-Warning "npm not found; skipping global npm packages."
+} else {
+    $npmPackages = @(
+        # Required by nvim-treesitter to compile parsers from source.
+        "tree-sitter-cli"
+    )
+
+    $installedGlobals = @()
+    try {
+        $lsJson = npm ls -g --depth=0 --json 2>$null | ConvertFrom-Json
+        if ($lsJson.dependencies) {
+            $installedGlobals = @($lsJson.dependencies.PSObject.Properties.Name)
+        }
+    } catch {
+        # npm ls exits non-zero when the global tree has unrelated issues; ignore.
+    }
+
+    foreach ($pkg in $npmPackages) {
+        if ($installedGlobals -contains $pkg) {
+            Write-Host "  $pkg already installed" -ForegroundColor DarkGray
+            continue
+        }
+
+        Write-Host "  Installing $pkg..." -NoNewline
+        # tree-sitter-cli ships a native binary via a postinstall script, which
+        # newer npm versions block by default. Allow it explicitly.
+        npm install -g --allow-scripts=$pkg $pkg 2>&1 | Out-Null
+
+        if ($LASTEXITCODE -ne 0) {
+            # Older npm versions reject --allow-scripts; fall back to a plain install.
+            npm install -g $pkg 2>&1 | Out-Null
+        }
+
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host " done" -ForegroundColor Green
+        } else {
+            Write-Host " FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+        }
+    }
+}
+
+# =============================================================================
 # Manual installs — tools not available on winget
 # =============================================================================
 
