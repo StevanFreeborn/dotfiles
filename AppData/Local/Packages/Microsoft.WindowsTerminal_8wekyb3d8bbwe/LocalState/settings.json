@@ -223,7 +223,7 @@
             {
                 "bellStyle": "none",
                 "colorScheme": "Dark+",
-                "commandline": "\"C:\\Users\\sfree\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe\" -NoLogo",
+                "commandline": "pwsh.exe -NoLogo",
                 "cursorShape": "filledBox",
                 "font": 
                 {

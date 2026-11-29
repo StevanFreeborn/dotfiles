@@ -27,7 +27,6 @@
         { "PackageIdentifier": "Microsoft.DotNet.SDK.8" },
         { "PackageIdentifier": "Microsoft.DotNet.SDK.10" },
         { "PackageIdentifier": "Microsoft.OpenJDK.11" },
-        { "PackageIdentifier": "Microsoft.PowerShell" },
         { "PackageIdentifier": "Microsoft.PowerToys" },
         { "PackageIdentifier": "Microsoft.VisualStudio.2022.BuildTools" },
         { "PackageIdentifier": "Microsoft.VisualStudioCode" },
