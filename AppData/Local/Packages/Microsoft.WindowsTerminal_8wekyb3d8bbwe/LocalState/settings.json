@@ -1,10 +1,10 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": 
+    "actions":
     [
         {
-            "command": 
+            "command":
             {
                 "action": "copy",
                 "singleLine": false
@@ -16,7 +16,16 @@
             "id": "User.paste"
         },
         {
-            "command": 
+            "command":
+            {
+                "action": "splitPane",
+                "split": "auto",
+                "splitMode": "duplicate"
+            },
+            "id": "User.splitPane.A6751878"
+        },
+        {
+            "command":
             {
                 "action": "resizePane",
                 "direction": "left"
@@ -28,20 +37,7 @@
             "id": "User.find"
         },
         {
-            "command": 
-            {
-                "action": "splitPane",
-                "split": "auto",
-                "splitMode": "duplicate"
-            },
-            "id": "User.splitPane.A6751878"
-        },
-        {
-            "command": "toggleFocusMode",
-            "id": "Terminal.ToggleFocusMode"
-        },
-        {
-            "command": 
+            "command":
             {
                 "action": "moveFocus",
                 "direction": "left"
@@ -49,7 +45,11 @@
             "id": "User.moveFocus.left"
         },
         {
-            "command": 
+            "command": "toggleFocusMode",
+            "id": "Terminal.ToggleFocusMode"
+        },
+        {
+            "command":
             {
                 "action": "moveFocus",
                 "direction": "down"
@@ -57,23 +57,7 @@
             "id": "User.moveFocus.down"
         },
         {
-            "command": 
-            {
-                "action": "moveFocus",
-                "direction": "up"
-            },
-            "id": "User.moveFocus.up"
-        },
-        {
-            "command": 
-            {
-                "action": "splitPane",
-                "split": "right"
-            },
-            "id": "User.splitPane.right"
-        },
-        {
-            "command": 
+            "command":
             {
                 "action": "resizePane",
                 "direction": "right"
@@ -81,7 +65,23 @@
             "id": "User.resizePane.right"
         },
         {
-            "command": 
+            "command":
+            {
+                "action": "moveFocus",
+                "direction": "up"
+            },
+            "id": "User.moveFocus.up"
+        },
+        {
+            "command":
+            {
+                "action": "splitPane",
+                "split": "right"
+            },
+            "id": "User.splitPane.right"
+        },
+        {
+            "command":
             {
                 "action": "moveFocus",
                 "direction": "right"
@@ -89,7 +89,15 @@
             "id": "User.moveFocus.right"
         },
         {
-            "command": 
+            "command":
+            {
+                "action": "resizePane",
+                "direction": "down"
+            },
+            "id": "User.resizePane.down"
+        },
+        {
+            "command":
             {
                 "action": "splitPane",
                 "split": "down"
@@ -101,15 +109,7 @@
             "id": "User.closePane"
         },
         {
-            "command": 
-            {
-                "action": "resizePane",
-                "direction": "down"
-            },
-            "id": "User.resizePane.down"
-        },
-        {
-            "command": 
+            "command":
             {
                 "action": "resizePane",
                 "direction": "up"
@@ -124,31 +124,31 @@
     "copyFormatting": "none",
     "copyOnSelect": false,
     "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-    "keybindings": 
+    "keybindings":
     [
-        {
-            "id": "User.copy.644BA8F2",
-            "keys": "ctrl+c"
-        },
         {
             "id": "Terminal.ToggleFocusMode",
             "keys": "alt+z"
         },
         {
-            "id": "User.paste",
-            "keys": "ctrl+v"
+            "id": "User.copy.644BA8F2",
+            "keys": "ctrl+c"
         },
         {
             "id": "User.find",
             "keys": "ctrl+shift+f"
         },
         {
-            "id": "User.splitPane.A6751878",
-            "keys": "alt+shift+d"
+            "id": "User.paste",
+            "keys": "ctrl+v"
         },
         {
             "id": "User.moveFocus.up",
             "keys": "alt+k"
+        },
+        {
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+shift+d"
         },
         {
             "id": "User.moveFocus.left",
@@ -195,37 +195,37 @@
             "keys": "ctrl+shift+w"
         }
     ],
-    "newTabMenu": 
+    "newTabMenu":
     [
         {
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
+    "profiles":
     {
-        "defaults": 
+        "defaults":
         {
             "bellStyle": "none",
             "colorScheme": "Dark+",
-            "font": 
+            "font":
             {
                 "face": "CaskaydiaCove Nerd Font Mono"
             },
             "intenseTextStyle": "all",
-            "unfocusedAppearance": 
+            "unfocusedAppearance":
             {
                 "background": "#1B1B1B"
             },
             "useAcrylic": true
         },
-        "list": 
+        "list":
         [
             {
                 "bellStyle": "none",
                 "colorScheme": "Dark+",
-                "commandline": "pwsh.exe -NoLogo",
+                "commandline": "\"C:\\Users\\sfree\\AppData\\Local\\Programs\\PowerShell\\7\\pwsh.exe\" -NoLogo",
                 "cursorShape": "filledBox",
-                "font": 
+                "font":
                 {
                     "face": "CaskaydiaCove Nerd Font Mono"
                 },
@@ -235,7 +235,7 @@
                 "name": "PowerShell",
                 "opacity": 100,
                 "padding": "7",
-                "source": "Windows.Terminal.PowershellCore",
+                "startingDirectory": "%USERPROFILE%",
                 "tabTitle": "terminal"
             },
             {
@@ -263,7 +263,7 @@
                 "colorScheme": "One Half Dark",
                 "commandline": "wt -p \\\"PowerShell\\\" ; split-pane -V -s 0.25 -p \\\"PowerShell\\\" ; split-pane -H -s 0.86 -p \\\"PowerShell\\\"\"",
                 "cursorShape": "filledBox",
-                "font": 
+                "font":
                 {
                     "face": "CaskaydiaCove Nerd Font Mono"
                 },
