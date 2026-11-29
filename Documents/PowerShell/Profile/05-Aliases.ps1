@@ -10,6 +10,7 @@ Set-Alias -Name tojson -Value ConvertTo-Json -Description "Alias for ConvertTo-J
 # Redundant aliases removed from functions.ps1 and grouped here:
 New-Alias -Name catc -Value Copy-FileContent -Description "Reads file content to clipboard (cat + copy)" -Force -Scope Global
 New-Alias -Name grep -Value Select-String -Description "Alias for Select-String" -Force -Scope Global
+New-Alias -Name watch -Value Watch-Command -Description "Repeatedly runs a script block on an interval" -Force -Scope Global
 
 # Shorthand & Navigation functions
 function Edit-InDirectory {

@@ -346,3 +346,25 @@ function Get-YouTubeVideo {
 }
 
 #endregion
+
+#region Shell Utilities
+
+function Watch-Command {
+    param(
+        [Parameter(Mandatory, Position = 0)]
+        [scriptblock]$Command,
+
+        [Parameter(Position = 1)]
+        [Alias('n', 's')]
+        [double]$Seconds = 2
+    )
+
+    while ($true) {
+        Clear-Host
+        Write-Host "Every ${Seconds}s: $($Command.ToString().Trim())  [$(Get-Date -Format 'HH:mm:ss')]" -ForegroundColor DarkGray
+        & $Command
+        Start-Sleep -Seconds $Seconds
+    }
+}
+
+#endregion
