@@ -102,5 +102,17 @@
     "key": "alt+y",
     "command": "continue.forceAutocomplete",
     "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "key": "ctrl+alt+a",
+    "command": "settings.cycle",
+    "when": "editorTextFocus",
+    "args": {
+      "id": "inlineSuggest",
+      "values": [
+        { "editor.inlineSuggest.enabled": false },
+        { "editor.inlineSuggest.enabled": true }
+      ]
+    }
   }
 ]
