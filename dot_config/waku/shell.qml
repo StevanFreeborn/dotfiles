@@ -5,10 +5,7 @@ import waku.widgets
 import "widgets"
 
 ShellRoot {
-    Component.onCompleted: {
-        S.Tiling.enabled = true;
-        S.Wallpapers.imagePath = S.Shell.env("USERPROFILE") + "/.config/waku/wallpapers";
-    }
+    Component.onCompleted: S.Tiling.enabled = true
 
     Panel {
         screens: ["all"]
@@ -26,6 +23,16 @@ ShellRoot {
             ]
             end: [
                 Media {},
+                Wallpapers {
+                    imagePath: S.Shell.env("USERPROFILE") + "/.config/waku/wallpapers"
+                    icon: "\ue91b"
+                    visible: S.Wallpapers.available
+                    hotkey: ""
+                    orientation: "landscape"
+                    imageWidth: 320
+                    cornerRadius: 12
+                    accentColor: Theme.accent
+                },
                 Volume {},
                 Wifi {},
                 Bluetooth {},

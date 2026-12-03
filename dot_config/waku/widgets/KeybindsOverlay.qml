@@ -121,6 +121,7 @@ PanelWindow {
                     KeyRow { keys: "Alt + M"; desc: "Minimize focused window" }
                     KeyRow { keys: "Alt + Shift + O"; desc: "Reload waku" }
                     KeyRow { keys: "Alt + /"; desc: "Toggle this cheatsheet" }
+                    KeyRow { keys: "Alt + W"; desc: "Wallpaper picker" }
 
                     SectionHeader { text: "FOCUS & MOVE" }
                     KeyRow { keys: "Alt + Arrows"; desc: "Focus window" }
