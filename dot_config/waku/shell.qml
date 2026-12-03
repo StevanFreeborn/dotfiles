@@ -5,7 +5,10 @@ import waku.widgets
 import "widgets"
 
 ShellRoot {
-    Component.onCompleted: S.Tiling.enabled = true
+    Component.onCompleted: {
+        S.Tiling.enabled = true;
+        S.Wallpapers.imagePath = S.Shell.env("USERPROFILE") + "/.config/waku/wallpapers";
+    }
 
     Panel {
         screens: ["all"]
