@@ -29,7 +29,6 @@ ShellRoot {
                 Volume {},
                 Wifi {},
                 Bluetooth {},
-                Tray {},
                 Battery {},
                 Cpu {},
                 Memory {}
