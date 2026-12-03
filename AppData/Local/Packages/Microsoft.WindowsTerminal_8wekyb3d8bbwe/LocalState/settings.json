@@ -206,15 +206,19 @@
         "defaults":
         {
             "bellStyle": "none",
-            "colorScheme": "Dark+",
+            "colorScheme": "Waku Slate",
             "font":
             {
                 "face": "CaskaydiaCove Nerd Font Mono"
             },
             "intenseTextStyle": "all",
+            "opacity": 88,
+            "padding": "12",
+            "scrollbarState": "hidden",
             "unfocusedAppearance":
             {
-                "background": "#1B1B1B"
+                "background": "#181B22",
+                "opacity": 92
             },
             "useAcrylic": true
         },
@@ -222,7 +226,7 @@
         [
             {
                 "bellStyle": "none",
-                "colorScheme": "Dark+",
+                "colorScheme": "Waku Slate",
                 "commandline": "\"C:\\Users\\sfree\\AppData\\Local\\Programs\\PowerShell\\7\\pwsh.exe\" -NoLogo",
                 "cursorShape": "filledBox",
                 "font":
@@ -233,20 +237,20 @@
                 "hidden": false,
                 "icon": "\u2328\ufe0f",
                 "name": "PowerShell",
-                "opacity": 100,
-                "padding": "7",
+                "opacity": 88,
+                "padding": "12",
                 "startingDirectory": "%USERPROFILE%",
                 "tabTitle": "terminal"
             },
             {
-                "colorScheme": "Dark+",
+                "colorScheme": "Waku Slate",
                 "commandline": "wsl.exe",
                 "cursorShape": "bar",
                 "guid": "{51855cb2-8cce-5362-8f54-464b92b32386}",
                 "hidden": false,
                 "icon": "ms-appx:///ProfileIcons/{9acb9455-ca41-5af7-950f-6bca1bc9722f}.png",
                 "name": "Ubuntu",
-                "opacity": 100,
+                "opacity": 88,
                 "source": "CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc",
                 "startingDirectory": "~"
             },
@@ -278,9 +282,57 @@
             }
         ]
     },
-    "schemes": [],
+    "schemes":
+    [
+        {
+            "background": "#1E222A",
+            "black": "#181B22",
+            "blue": "#7AA2F7",
+            "brightBlack": "#4B5263",
+            "brightBlue": "#8FB4FF",
+            "brightCyan": "#9BE2FF",
+            "brightGreen": "#98D99B",
+            "brightPurple": "#C7B2E3",
+            "brightRed": "#EF8A8A",
+            "brightWhite": "#F2F4F8",
+            "brightYellow": "#E5DA90",
+            "cursorColor": "#B39CD0",
+            "cyan": "#7DCFFF",
+            "foreground": "#E0E4E8",
+            "green": "#81C784",
+            "name": "Waku Slate",
+            "purple": "#B39CD0",
+            "red": "#E57373",
+            "selectionBackground": "#3A3E46",
+            "white": "#E0E4E8",
+            "yellow": "#D4C87A"
+        }
+    ],
     "searchWebDefaultQueryUrl": "https://www.google.com/search?q=%22%s%22",
     "tabWidthMode": "equal",
-    "themes": [],
+    "theme": "Waku Slate",
+    "themes":
+    [
+        {
+            "name": "Waku Slate",
+            "tab":
+            {
+                "background": "#1E222AFF",
+                "iconStyle": "default",
+                "showCloseButton": "hover",
+                "unfocusedBackground": "#181B22FF"
+            },
+            "tabRow":
+            {
+                "background": "#181B22FF",
+                "unfocusedBackground": "#14171DFF"
+            },
+            "window":
+            {
+                "applicationTheme": "dark",
+                "useMica": false
+            }
+        }
+    ],
     "useAcrylicInTabRow": true
 }

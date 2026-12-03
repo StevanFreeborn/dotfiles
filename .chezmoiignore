@@ -28,6 +28,7 @@ scripts
 AppData/**
 dot_wslconfig
 Documents/**
+.config/waku/**
 {{ end }}
 
 # Linux-only paths — skip on Windows

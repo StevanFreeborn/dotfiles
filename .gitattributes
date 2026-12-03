@@ -10,3 +10,6 @@
 *.json text
 *.toml text
 *.tmpl text
+
+# SSH files must always use LF (OpenSSH rejects CRLF private keys)
+dot_ssh/** text eol=lf

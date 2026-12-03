@@ -234,3 +234,17 @@ if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
 } else {
     Write-Host "  termato already installed" -ForegroundColor DarkGray
 }
+
+# waku — https://github.com/JanDeDobbeleer/waku
+if (-not (Get-AppxPackage -Name "JanDeDobbeleer.Waku" -ErrorAction SilentlyContinue)) {
+    Write-Host "  Installing waku..." -NoNewline
+    try {
+        $wakuArch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
+        Add-AppxPackage -AppInstallerFile "https://github.com/JanDeDobbeleer/waku/releases/latest/download/waku-$wakuArch.appinstaller"
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+    }
+} else {
+    Write-Host "  waku already installed" -ForegroundColor DarkGray
+}
