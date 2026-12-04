@@ -7,7 +7,7 @@ PanelWindow {
     name: "keybinds"
     visible: false
     implicitWidth: 740
-    implicitHeight: 500
+    implicitHeight: contentCol.implicitHeight + 64
     layer: WlrLayer.Overlay
     keyboardFocus: WlrKeyboardFocus.OnDemand
     dismissOnEscape: true
@@ -74,7 +74,11 @@ PanelWindow {
         }
 
         Column {
-            anchors.fill: parent
+            id: contentCol
+
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
             anchors.margins: 20
             spacing: 12
 
