@@ -97,6 +97,18 @@ else
     echo "==> Neovim already installed"
 fi
 
+# --- tree-sitter CLI (required by nvim-treesitter main) ---
+if ! command -v tree-sitter &>/dev/null; then
+    echo "==> Installing tree-sitter CLI..."
+    TS_VERSION=$(curl -s "https://api.github.com/repos/tree-sitter/tree-sitter/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
+    curl -fsSL "https://github.com/tree-sitter/tree-sitter/releases/download/v${TS_VERSION}/tree-sitter-linux-x64.gz" -o /tmp/tree-sitter.gz
+    gunzip -f /tmp/tree-sitter.gz
+    sudo mv /tmp/tree-sitter /usr/local/bin/tree-sitter
+    sudo chmod +x /usr/local/bin/tree-sitter
+else
+    echo "==> tree-sitter CLI already installed"
+fi
+
 # --- lazygit ---
 if ! command -v lazygit &>/dev/null; then
     echo "==> Installing lazygit..."

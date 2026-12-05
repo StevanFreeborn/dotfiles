@@ -210,6 +210,9 @@ if (Test-Path $PwshExe) {
 # watchexec — https://github.com/watchexec/watchexec
 Install-GitHubBinary -Name "watchexec" -Repo "watchexec/watchexec" -AssetPattern "*x86_64-pc-windows-msvc.zip"
 
+# tree-sitter CLI (required by nvim-treesitter main) — https://github.com/tree-sitter/tree-sitter
+Install-GitHubBinary -Name "tree-sitter" -Repo "tree-sitter/tree-sitter" -AssetPattern "tree-sitter-cli-windows-x64.zip" -BinaryName "tree-sitter.exe"
+
 # Antigravity CLI — https://antigravity.google/cli/
 if (-not (Get-Command agy -ErrorAction SilentlyContinue) -and -not (Test-Path "$LocalBin\agy.exe")) {
     Write-Host "  Installing Antigravity CLI..." -NoNewline
