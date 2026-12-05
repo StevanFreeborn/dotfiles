@@ -6,6 +6,8 @@
     hostname = {{ $hostname | quote }}
     email = {{ $email | quote }}
     name = {{ $name | quote }}
+    # "fork" (StevanFreeborn/waku) | "upstream" (JanDeDobbeleer/waku MSIX)
+    waku_source = "fork"
 {{ if ne .chezmoi.os "windows" -}}
 [diff]
     pager = "less -FRX"

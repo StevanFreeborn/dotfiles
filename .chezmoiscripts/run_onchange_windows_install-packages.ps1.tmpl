@@ -5,6 +5,7 @@
 #
 # Hash of packages file (forces re-run on change):
 # {{ include "packages/windows.json" | sha256sum }}
+# waku_source={{ .waku_source | default "fork" }}
 
 $ErrorActionPreference = "Continue"
 
@@ -235,9 +236,52 @@ if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
     Write-Host "  termato already installed" -ForegroundColor DarkGray
 }
 
-# waku — https://github.com/JanDeDobbeleer/waku
+# waku — {{ .waku_source | default "fork" }}
+$WakuDir = Join-Path $env:LOCALAPPDATA "Programs\waku"
+{{- if eq (.waku_source | default "fork") "fork" }}
+if (-not (Test-Path (Join-Path $WakuDir "waku.exe"))) {
+    Write-Host "  Installing waku (fork: feat/keymap-cheatsheet-widget)..." -NoNewline
+    try {
+        $wakuArch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
+        $runId = gh run list -R StevanFreeborn/waku -b feat/keymap-cheatsheet-widget -s success -L 1 --json databaseId -q '.[0].databaseId'
+        if (-not $runId) { throw "No successful CI run found for feat/keymap-cheatsheet-widget" }
+        $tmpWaku = Join-Path $env:TEMP "waku-ci-$runId"
+        Remove-Item $tmpWaku -Recurse -Force -ErrorAction SilentlyContinue
+        gh run download $runId -R StevanFreeborn/waku -p "*$wakuArch*" -D $tmpWaku
+        $exeDir = (Get-ChildItem -Path $tmpWaku -Recurse -Filter "waku.exe" | Select-Object -First 1).DirectoryName
+        if (-not $exeDir) { throw "waku.exe not found in downloaded artifact" }
+        New-Item -ItemType Directory -Force $WakuDir | Out-Null
+        Copy-Item "$exeDir\*" $WakuDir -Recurse -Force
+        Remove-Item $tmpWaku -Recurse -Force -ErrorAction SilentlyContinue
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+    }
+} else {
+    Write-Host "  waku (fork) already installed" -ForegroundColor DarkGray
+}
+
+# Prepend fork waku dir ahead of WindowsApps so waku/wakuc/wakukeys resolve to the fork build
+if (Test-Path (Join-Path $WakuDir "waku.exe")) {
+    $userPathNow = [Environment]::GetEnvironmentVariable("PATH", "User")
+    $entries = ($userPathNow -split ';') | Where-Object { $_ -and $_.Trim() -ne '' -and $_.TrimEnd('\') -ne $WakuDir.TrimEnd('\') }
+    $desired = (@($WakuDir) + $entries) -join ';'
+    if ($desired -ne $userPathNow) {
+        [Environment]::SetEnvironmentVariable("PATH", $desired, "User")
+    }
+    $env:PATH = "$WakuDir;$env:PATH"
+}
+{{- else }}
+# Remove fork waku dir from User PATH if switching back to upstream MSIX
+$userPathNow = [Environment]::GetEnvironmentVariable("PATH", "User")
+$entries = ($userPathNow -split ';') | Where-Object { $_ -and $_.Trim() -ne '' -and $_.TrimEnd('\') -ne $WakuDir.TrimEnd('\') }
+$desired = $entries -join ';'
+if ($desired -ne $userPathNow) {
+    [Environment]::SetEnvironmentVariable("PATH", $desired, "User")
+}
+
 if (-not (Get-AppxPackage -Name "JanDeDobbeleer.Waku" -ErrorAction SilentlyContinue)) {
-    Write-Host "  Installing waku..." -NoNewline
+    Write-Host "  Installing waku (upstream MSIX)..." -NoNewline
     try {
         $wakuArch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
         Add-AppxPackage -AppInstallerFile "https://github.com/JanDeDobbeleer/waku/releases/latest/download/waku-$wakuArch.appinstaller"
@@ -246,5 +290,6 @@ if (-not (Get-AppxPackage -Name "JanDeDobbeleer.Waku" -ErrorAction SilentlyConti
         Write-Host " FAILED: $_" -ForegroundColor Red
     }
 } else {
-    Write-Host "  waku already installed" -ForegroundColor DarkGray
+    Write-Host "  waku (upstream) already installed" -ForegroundColor DarkGray
 }
+{{- end }}

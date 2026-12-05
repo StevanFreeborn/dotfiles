@@ -1,10 +1,23 @@
 #!/usr/bin/env pwsh
-# run_once_windows_configure-waku.ps1
-# Enables waku sign-in startup tasks and applies the waku desktop wallpaper on Windows.
+# run_onchange_after_windows_z_configure-waku.ps1.tmpl
+# Runs AFTER packages install and dotfiles apply, so waku/wakuc and keys.conf/wallpaper.png exist.
+# waku_source={{ .waku_source | default "fork" }}
 
 $ErrorActionPreference = "Continue"
 
-Write-Host "==> Configuring waku..." -ForegroundColor Cyan
+Write-Host "==> Configuring waku ({{ .waku_source | default "fork" }})..." -ForegroundColor Cyan
+
+$WakuDir = Join-Path $env:LOCALAPPDATA "Programs\waku"
+$WinApps = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps"
+{{- if eq (.waku_source | default "fork") "fork" }}
+if (Test-Path (Join-Path $WakuDir "wakuc.exe")) {
+    $env:PATH = "$WakuDir;$env:PATH"
+}
+{{- else }}
+if (Test-Path (Join-Path $WinApps "wakuc.exe")) {
+    $env:PATH = "$WinApps;$env:PATH"
+}
+{{- end }}
 
 if (Get-Command wakuc -ErrorAction SilentlyContinue) {
     wakuc startup enable

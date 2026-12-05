@@ -2,7 +2,6 @@ import QtQuick
 import waku
 import waku.services as S
 import waku.widgets
-import "widgets"
 
 ShellRoot {
     Component.onCompleted: S.Tiling.enabled = true
