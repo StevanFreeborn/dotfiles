@@ -25,7 +25,7 @@ if (Get-Command wakuc -ErrorAction SilentlyContinue) {
     Write-Warning "wakuc not found on PATH; skipping startup task registration."
 }
 
-$wallpaper = Join-Path $env:USERPROFILE ".config\waku\wallpaper.png"
+$wallpaper = Join-Path $env:USERPROFILE ".config\waku\wallpapers\twilight-lake.png"
 if (Test-Path $wallpaper) {
     Add-Type -TypeDefinition @'
 using System.Runtime.InteropServices;
