@@ -4,7 +4,15 @@ import waku.services as S
 import waku.widgets
 
 ShellRoot {
-    Component.onCompleted: S.Tiling.enabled = true
+    Component.onCompleted: {
+        S.Tiling.enabled = true;
+        S.Wallpapers.configure(
+            S.Shell.env("USERPROFILE") + "/.config/waku/wallpapers",
+            "",
+            "cursor",
+            0
+        );
+    }
 
     Panel {
         screens: ["all"]
@@ -22,16 +30,6 @@ ShellRoot {
             ]
             end: [
                 Media {},
-                Wallpapers {
-                    imagePath: S.Shell.env("USERPROFILE") + "/.config/waku/wallpapers"
-                    icon: "\ue91b"
-                    visible: S.Wallpapers.available
-                    hotkey: ""
-                    orientation: "landscape"
-                    imageWidth: 320
-                    cornerRadius: 12
-                    accentColor: Theme.accent
-                },
                 Volume {},
                 Wifi {},
                 Bluetooth {},
@@ -43,4 +41,11 @@ ShellRoot {
     }
 
     KeybindsOverlay {}
+
+    WallpaperGallery {
+        orientation: "landscape"
+        imageWidth: 320
+        cornerRadius: 12
+        accentColor: Theme.accent
+    }
 }
