@@ -6,6 +6,7 @@
 # Hash of packages file (forces re-run on change):
 # {{ include "packages/windows.json" | sha256sum }}
 # waku_source={{ .waku_source | default "fork" }}
+# waku_branch=fork
 
 $ErrorActionPreference = "Continue"
 
@@ -242,26 +243,42 @@ if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
 # waku — {{ .waku_source | default "fork" }}
 $WakuDir = Join-Path $env:LOCALAPPDATA "Programs\waku"
 {{- if eq (.waku_source | default "fork") "fork" }}
-if (-not (Test-Path (Join-Path $WakuDir "waku.exe"))) {
-    Write-Host "  Installing waku (fork: feat/keymap-cheatsheet-widget)..." -NoNewline
+$wakuBranch = "fork"
+$wakuExe = Join-Path $WakuDir "waku.exe"
+$runIdFile = Join-Path $WakuDir ".run-id"
+$installedRunId = if (Test-Path $runIdFile) { (Get-Content $runIdFile -Raw).Trim() } else { "" }
+$latestRunId = gh run list -R StevanFreeborn/waku -b $wakuBranch -s success -L 1 --json databaseId -q '.[0].databaseId' 2>$null
+
+if (-not $latestRunId) {
+    Write-Warning "  No successful CI run found for StevanFreeborn/waku ($wakuBranch); skipping waku update."
+} elseif (-not (Test-Path $wakuExe) -or $installedRunId -ne $latestRunId) {
+    Write-Host "  Installing waku (fork: $wakuBranch, run $latestRunId)..." -NoNewline
     try {
         $wakuArch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
-        $runId = gh run list -R StevanFreeborn/waku -b feat/keymap-cheatsheet-widget -s success -L 1 --json databaseId -q '.[0].databaseId'
-        if (-not $runId) { throw "No successful CI run found for feat/keymap-cheatsheet-widget" }
-        $tmpWaku = Join-Path $env:TEMP "waku-ci-$runId"
+        $tmpWaku = Join-Path $env:TEMP "waku-ci-$latestRunId"
         Remove-Item $tmpWaku -Recurse -Force -ErrorAction SilentlyContinue
-        gh run download $runId -R StevanFreeborn/waku -p "*$wakuArch*" -D $tmpWaku
+        gh run download $latestRunId -R StevanFreeborn/waku -p "*$wakuArch*" -D $tmpWaku
         $exeDir = (Get-ChildItem -Path $tmpWaku -Recurse -Filter "waku.exe" | Select-Object -First 1).DirectoryName
         if (-not $exeDir) { throw "waku.exe not found in downloaded artifact" }
+
+        # Stop running waku/wakukeys so Windows doesn't lock binaries during overwrite
+        $wakucExe = Join-Path $WakuDir "wakuc.exe"
+        $wakukeysExe = Join-Path $WakuDir "wakukeys.exe"
+        if (Test-Path $wakucExe) { & $wakucExe quit 2>$null | Out-Null }
+        if (Test-Path $wakukeysExe) { & $wakukeysExe stop 2>$null | Out-Null }
+        Start-Sleep -Milliseconds 500
+        Get-Process -Name waku, wakukeys -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+
         New-Item -ItemType Directory -Force $WakuDir | Out-Null
         Copy-Item "$exeDir\*" $WakuDir -Recurse -Force
+        Set-Content -Path $runIdFile -Value $latestRunId -NoNewline
         Remove-Item $tmpWaku -Recurse -Force -ErrorAction SilentlyContinue
         Write-Host " done" -ForegroundColor Green
     } catch {
         Write-Host " FAILED: $_" -ForegroundColor Red
     }
 } else {
-    Write-Host "  waku (fork) already installed" -ForegroundColor DarkGray
+    Write-Host "  waku (fork: $wakuBranch, run $installedRunId) already up to date" -ForegroundColor DarkGray
 }
 
 # Prepend fork waku dir ahead of WindowsApps so waku/wakuc/wakukeys resolve to the fork build
