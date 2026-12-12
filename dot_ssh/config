@@ -47,3 +47,13 @@ Host zephyrus
      HostName             zephyrus.freeborn.cloud
      User                 stevan
      IdentityFile         ~/.ssh/zephyrus
+
+Host legion
+     HostName             legion.freeborn.cloud
+     User                 stevan
+     IdentityFile         ~/.ssh/legion.freeborn.cloud
+
+Host truenas
+     HostName             ssh.truenas.freeborn.cloud
+     User                 stevan
+     IdentityFile         ~/.ssh/truenas
