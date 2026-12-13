@@ -211,10 +211,73 @@ if (Test-Path $PwshExe) {
 # watchexec — https://github.com/watchexec/watchexec
 Install-GitHubBinary -Name "watchexec" -Repo "watchexec/watchexec" -AssetPattern "*x86_64-pc-windows-msvc.zip"
 
-# tree-sitter CLI (required by nvim-treesitter main) — https://github.com/tree-sitter/tree-sitter
+# tree-sitter CLI (required by nvim-treesitter main) - https://github.com/tree-sitter/tree-sitter
 Install-GitHubBinary -Name "tree-sitter" -Repo "tree-sitter/tree-sitter" -AssetPattern "tree-sitter-cli-windows-x64.zip" -BinaryName "tree-sitter.exe"
 
-# Antigravity CLI — https://antigravity.google/cli/
+# Mason archive/network tools.
+#
+# Keep these portable in ~/.local/bin: the winget 7-Zip/GnuWin32 packages
+# require an elevated installer, which would block a normal chezmoi apply.
+function Install-PortableZipTool {
+    param(
+        [string]$Name,
+        [string]$Url,
+        [string]$ExeName
+    )
+
+    $Target = Join-Path $LocalBin $ExeName
+    if (Test-Path $Target) {
+        Write-Host "  $Name already installed" -ForegroundColor DarkGray
+        return
+    }
+
+    Write-Host "  Installing $Name..." -NoNewline
+    try {
+        $TmpZip = Join-Path $env:TEMP "$Name.zip"
+        $TmpDir = Join-Path $env:TEMP "$Name-portable"
+        Invoke-WebRequest -Uri $Url -OutFile $TmpZip -UseBasicParsing
+        Remove-Item $TmpDir -Recurse -Force -ErrorAction SilentlyContinue
+        Expand-Archive -Path $TmpZip -DestinationPath $TmpDir -Force
+        $Exe = Get-ChildItem -Recurse $TmpDir -Filter $ExeName | Select-Object -First 1
+        if (-not $Exe) { throw "$ExeName not found in archive" }
+
+        Get-ChildItem $Exe.DirectoryName -File |
+            Where-Object { $_.Extension -in ".exe", ".dll" } |
+            Copy-Item -Destination $LocalBin -Force
+
+        Remove-Item $TmpZip -Force
+        Remove-Item $TmpDir -Recurse -Force
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+    }
+}
+
+$PortableTools = @(
+    @{ Name = "7z"; Url = "https://www.7-zip.org/a/7zr.exe"; Target = "7z.exe" },
+    @{ Name = "wget"; Url = "https://eternallybored.org/misc/wget/1.25.0/64/wget.exe"; Target = "wget.exe" }
+)
+
+foreach ($Tool in $PortableTools) {
+    $Target = Join-Path $LocalBin $Tool.Target
+    if (Test-Path $Target) {
+        Write-Host "  $($Tool.Name) already installed" -ForegroundColor DarkGray
+        continue
+    }
+
+    Write-Host "  Installing $($Tool.Name)..." -NoNewline
+    try {
+        Invoke-WebRequest -Uri $Tool.Url -OutFile $Target -UseBasicParsing
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+    }
+}
+
+Install-PortableZipTool -Name "unzip" -Url "https://sourceforge.net/projects/gnuwin32/files/unzip/5.51-1/unzip-5.51-1-bin.zip/download" -ExeName "unzip.exe"
+Install-PortableZipTool -Name "gzip" -Url "https://sourceforge.net/projects/gnuwin32/files/gzip/1.3.12-1/gzip-1.3.12-1-bin.zip/download" -ExeName "gzip.exe"
+
+# Antigravity CLI - https://antigravity.google/cli/
 if (-not (Get-Command agy -ErrorAction SilentlyContinue) -and -not (Test-Path "$LocalBin\agy.exe")) {
     Write-Host "  Installing Antigravity CLI..." -NoNewline
     try {
