@@ -59,6 +59,33 @@ Write-Host ""
 Write-Host "==> Package install complete: $installed installed, $skipped already present, $failed failed" -ForegroundColor Cyan
 
 # =============================================================================
+# Package-managed CLI tools
+# =============================================================================
+
+# 7-Zip and GnuWin32 do not add their binaries to PATH during install.
+$ToolPaths = @(
+    "C:\Program Files\7-Zip",
+    "C:\Program Files (x86)\GnuWin32\bin"
+)
+
+$userPath = [Environment]::GetEnvironmentVariable("PATH", "User")
+$pathEntries = @($userPath -split ";" | Where-Object { $_ -and $_.Trim() -ne "" })
+$changed = $false
+
+foreach ($toolPath in $ToolPaths) {
+    if ((Test-Path $toolPath) -and ($pathEntries -notcontains $toolPath)) {
+        $pathEntries += $toolPath
+        $changed = $true
+    }
+}
+
+if ($changed) {
+    [Environment]::SetEnvironmentVariable("PATH", ($pathEntries -join ";"), "User")
+    $env:PATH = "$env:PATH;$($ToolPaths -join ";")"
+    Write-Host "  Added package tool directories to user PATH." -ForegroundColor Green
+}
+
+# =============================================================================
 # npm global packages
 # =============================================================================
 
