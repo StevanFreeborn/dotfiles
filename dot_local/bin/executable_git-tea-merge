@@ -1,0 +1,169 @@
+#!/usr/bin/env sh
+set -eu
+
+usage() {
+    cat <<'EOF'
+Usage: git tea-merge [script-options] [tea pr merge options / PR index]
+
+Merge the current PR via `tea pr merge`, update the base branch, and clean up
+the remote and local feature branches.
+
+Script options:
+  --remote <name>     Override auto-detected git remote (also passed as -R to tea)
+  --base <branch>     Override auto-detected base branch
+  --keep-branch       Merge and update base branch, but do not delete remote/local branch
+  -D, --force-delete  Use `git branch -D` immediately instead of trying `-d` first
+  -h, --help          Show this help message and exit
+
+All other arguments (e.g., -s squash, -t "Title", PR index) are passed
+directly to `tea pr merge`.
+EOF
+}
+
+remote_override=""
+base_override=""
+keep_branch=0
+force_delete=0
+
+# Parse script-specific options while preserving all other arguments in "$@"
+# for forwarding to `tea pr merge`.
+count=$#
+i=0
+while [ "$i" -lt "$count" ]; do
+    arg=$1
+    shift
+    i=$((i + 1))
+
+    case "$arg" in
+        --remote)
+            if [ "$i" -ge "$count" ]; then
+                echo "Error: --remote requires an argument." >&2
+                exit 1
+            fi
+            remote_override=$1
+            shift
+            i=$((i + 1))
+            ;;
+        --remote=*)
+            remote_override=${arg#--remote=}
+            ;;
+        --base)
+            if [ "$i" -ge "$count" ]; then
+                echo "Error: --base requires an argument." >&2
+                exit 1
+            fi
+            base_override=$1
+            shift
+            i=$((i + 1))
+            ;;
+        --base=*)
+            base_override=${arg#--base=}
+            ;;
+        --keep-branch)
+            keep_branch=1
+            ;;
+        -D|--force-delete)
+            force_delete=1
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        *)
+            set -- "$@" "$arg"
+            ;;
+    esac
+done
+
+# Detect current branch
+if ! current_branch=$(git symbolic-ref --short HEAD 2>/dev/null); then
+    echo "Error: Not on a branch (detached HEAD). Switch to a branch first." >&2
+    exit 1
+fi
+
+# Detect remote
+remote=$remote_override
+if [ -z "$remote" ]; then
+    remote=$(git config --get "branch.${current_branch}.remote" 2>/dev/null || true)
+fi
+if [ -z "$remote" ]; then
+    if git remote get-url gitea >/dev/null 2>&1; then
+        remote="gitea"
+    elif git remote get-url origin >/dev/null 2>&1; then
+        remote="origin"
+    else
+        remote=$(git remote | head -n 1)
+    fi
+fi
+
+if [ -z "$remote" ]; then
+    echo "Error: Could not determine a git remote. Use --remote <name>." >&2
+    exit 1
+fi
+
+# Detect base branch
+base_branch=$base_override
+if [ -z "$base_branch" ]; then
+    base_branch=$(git symbolic-ref --short "refs/remotes/${remote}/HEAD" 2>/dev/null | sed "s|^${remote}/||" || true)
+fi
+if [ -z "$base_branch" ]; then
+    if git show-ref --verify --quiet "refs/heads/main" || git show-ref --verify --quiet "refs/remotes/${remote}/main"; then
+        base_branch="main"
+    elif git show-ref --verify --quiet "refs/heads/master" || git show-ref --verify --quiet "refs/remotes/${remote}/master"; then
+        base_branch="master"
+    fi
+fi
+
+if [ -z "$base_branch" ]; then
+    echo "Error: Could not determine base branch. Use --base <branch>." >&2
+    exit 1
+fi
+
+# Safety check
+if [ "$current_branch" = "$base_branch" ]; then
+    echo "Error: Current branch ('$current_branch') is the same as base branch ('$base_branch')." >&2
+    echo "Switch to your feature branch before running git tea-merge." >&2
+    exit 1
+fi
+
+# Merge PR via tea
+echo "Merging PR for branch '$current_branch' (remote: '$remote', base: '$base_branch')..."
+if [ -n "$remote_override" ]; then
+    tea pr merge -R "$remote_override" "$@"
+else
+    tea pr merge "$@"
+fi
+
+# Fetch, switch to base branch, and pull
+echo "Fetching '$remote' and updating '$base_branch'..."
+git fetch "$remote" --prune
+git switch "$base_branch"
+git pull "$remote" "$base_branch"
+
+# Clean up remote and local branches
+if [ "$keep_branch" -eq 1 ]; then
+    echo "Done (kept branch '$current_branch')."
+    exit 0
+fi
+
+if git ls-remote --exit-code --heads "$remote" "$current_branch" >/dev/null 2>&1; then
+    echo "Deleting remote branch '$remote/$current_branch'..."
+    if ! git push --delete "$remote" "$current_branch"; then
+        echo "Warning: Failed to delete remote branch '$remote/$current_branch' (it may already be deleted)." >&2
+    fi
+else
+    echo "Remote branch '$remote/$current_branch' is already deleted."
+fi
+
+if [ "$force_delete" -eq 1 ]; then
+    echo "Force-deleting local branch '$current_branch'..."
+    git branch -D "$current_branch"
+else
+    echo "Deleting local branch '$current_branch'..."
+    if ! git branch -d "$current_branch" 2>/dev/null; then
+        echo "Note: 'git branch -d' failed (likely squash/rebase merge); falling back to 'git branch -D'."
+        git branch -D "$current_branch"
+    fi
+fi
+
+echo "Done! Merged '$current_branch' into '$base_branch' and cleaned up."
