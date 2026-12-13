@@ -4,6 +4,7 @@
   "Sources": [
     {
       "Packages": [
+        { "PackageIdentifier": "7zip.7zip" },
         { "PackageIdentifier": "Audacity.Audacity" },
         { "PackageIdentifier": "Balena.Etcher" },
         { "PackageIdentifier": "Bitwarden.Bitwarden" },
@@ -16,11 +17,14 @@
         { "PackageIdentifier": "sharkdp.fd" },
         { "PackageIdentifier": "Gyan.FFmpeg" },
         { "PackageIdentifier": "GIMP.GIMP.3" },
+        { "PackageIdentifier": "GnuWin32.Gzip" },
+        { "PackageIdentifier": "GnuWin32.UnZip" },
         { "PackageIdentifier": "Git.Git" },
         { "PackageIdentifier": "GitHub.cli" },
         { "PackageIdentifier": "GoLang.Go" },
         { "PackageIdentifier": "goreleaser.goreleaser" },
         { "PackageIdentifier": "JetBrains.dotPeek" },
+        { "PackageIdentifier": "JernejSimoncic.Wget" },
         { "PackageIdentifier": "JesseDuffield.lazygit" },
         { "PackageIdentifier": "JanDeDobbeleer.OhMyPosh" },
         { "PackageIdentifier": "twpayne.chezmoi" },
