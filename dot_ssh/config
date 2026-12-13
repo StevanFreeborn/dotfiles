@@ -57,3 +57,8 @@ Host truenas
      HostName             ssh.truenas.freeborn.cloud
      User                 stevan
      IdentityFile         ~/.ssh/truenas
+
+Host g9
+     HostName             g9.freeborn.cloud
+     User                 sfree
+     IdentityFile         ~/.ssh/id_ed25519
