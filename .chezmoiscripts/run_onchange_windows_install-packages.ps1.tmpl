@@ -65,7 +65,8 @@ Write-Host "==> Package install complete: $installed installed, $skipped already
 # 7-Zip and GnuWin32 do not add their binaries to PATH during install.
 $ToolPaths = @(
     "C:\Program Files\7-Zip",
-    "C:\Program Files (x86)\GnuWin32\bin"
+    "C:\Program Files (x86)\GnuWin32\bin",
+    (Join-Path $env:LOCALAPPDATA "Programs\gitea-cli")
 )
 
 $userPath = [Environment]::GetEnvironmentVariable("PATH", "User")
@@ -265,6 +266,23 @@ if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
     }
 } else {
     Write-Host "  termato already installed" -ForegroundColor DarkGray
+}
+
+# Gitea CLI (gt) — https://gitea.com/gitea/cli
+$GtExe = Join-Path $env:LOCALAPPDATA "Programs\gitea-cli\gt.exe"
+if (-not (Get-Command gt -ErrorAction SilentlyContinue) -and -not (Test-Path $GtExe)) {
+    Write-Host "  Installing Gitea CLI (gt)..." -NoNewline
+    $prevErrorAction = $ErrorActionPreference
+    try {
+        irm https://gitea.com/gitea/cli/raw/branch/main/scripts/install.ps1 | iex
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+    } finally {
+        $ErrorActionPreference = $prevErrorAction
+    }
+} else {
+    Write-Host "  Gitea CLI (gt) already installed" -ForegroundColor DarkGray
 }
 
 # waku — {{ .waku_source | default "fork" }}

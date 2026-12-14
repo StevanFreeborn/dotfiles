@@ -1,0 +1,6 @@
+# ~/.config/gitea-cli/config.yml - managed by chezmoi
+# gt (Gitea CLI) preferences. Tokens live in the OS keyring, not here;
+# log in once per machine with: gt auth login
+version: "1"
+default_host: https://gitea.freeborn.cloud
+git_protocol: ssh

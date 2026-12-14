@@ -44,6 +44,11 @@ Documents/**
 .chezmoiscripts/setup-ssh-keys.sh
 {{ end }}
 
+# gt uses ~/.config on Linux but LocalAppData on Windows
+{{ if eq .chezmoi.os "windows" }}
+.config/gitea-cli/**
+{{ end }}
+
 # Windows-only scripts — skip on Linux
 {{ if ne .chezmoi.os "windows" }}
 .chezmoiscripts/windows_*

@@ -180,6 +180,14 @@ else
     echo "==> GitHub CLI already installed"
 fi
 
+# --- Gitea CLI (gt) ---
+if ! command -v gt &>/dev/null; then
+    echo "==> Installing Gitea CLI (gt)..."
+    curl -fsSL https://gitea.com/gitea/cli/raw/branch/main/scripts/install.sh | sh
+else
+    echo "==> Gitea CLI (gt) already installed"
+fi
+
 # --- uv (Python package/project manager) ---
 if ! command -v uv &>/dev/null; then
     echo "==> Installing uv..."
