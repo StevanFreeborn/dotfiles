@@ -1,0 +1,13 @@
+services:
+  relay:
+    image: jacobmoura7/remote-pi-relay
+    container_name: remote-pi-relay
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - remote-pi-data:/data
+
+volumes:
+  remote-pi-data:
+    external: true
