@@ -1,1 +1,20 @@
-**/.claude\settings.local.json
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and shell noise
+*.swp
+*.swo
+*~
+.idea/
+
+# Local tool and agent state
+.claude/settings.local.json
+.continue/
+
+# Secrets and logs
+.env
+.env.*
+!.env.example
+*.log
