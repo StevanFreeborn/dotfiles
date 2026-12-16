@@ -3,7 +3,7 @@
 # Pulls SSH PRIVATE keys from Bitwarden and writes them to ~/.ssh/.
 #
 # Public keys (.pub files) are committed directly to the repo in dot_ssh/
-# and are applied automatically by chezmoi — no Bitwarden needed for those.
+# and are applied automatically by chezmoi - no Bitwarden needed for those.
 #
 # Requires: bw (Bitwarden CLI) to be logged in and unlocked.
 # To unlock Bitwarden before running chezmoi:
@@ -24,7 +24,7 @@ BW_STATUS=$(bw status 2>/dev/null | python3 -c "import sys,json; print(json.load
 
 if [ "$BW_STATUS" != "unlocked" ]; then
     if [ -n "${BW_SESSION:-}" ]; then
-        echo "  Session locked — unlocking with BW_SESSION..."
+        echo "  Session locked - unlocking with BW_SESSION..."
         export BW_SESSION
         BW_SESSION=$(bw unlock --raw 2>/dev/null)
         BW_STATUS=$(bw status 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('status','unauthenticated'))" 2>/dev/null || echo "unauthenticated")

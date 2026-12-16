@@ -82,7 +82,7 @@ Write-Step "Bootstrapping dotfiles with chezmoi..."
 $chezmoiSourceDir = Join-Path $env:USERPROFILE ".local\share\chezmoi"
 
 if (Test-Path (Join-Path $chezmoiSourceDir ".git")) {
-    # Already initialized — pull latest and apply
+    # Already initialized - pull latest and apply
     Write-Step "chezmoi already initialized, pulling latest changes..."
     chezmoi update
     if ($LASTEXITCODE -ne 0) {
@@ -91,7 +91,7 @@ if (Test-Path (Join-Path $chezmoiSourceDir ".git")) {
     }
     Write-Ok "Dotfiles updated and applied."
 } else {
-    # Fresh init — try Gitea first, fall back to GitHub mirror
+    # Fresh init - try Gitea first, fall back to GitHub mirror
     $applied = $false
     try {
         chezmoi init --apply $DOTFILES_REPO

@@ -13,7 +13,7 @@
 **/.git/**
 AppData/Local/nvim/.exe/**
 
-# Windows-only paths — skip on Linux
+# Windows-only paths - skip on Linux
 {{ if ne .chezmoi.os "windows" }}
 AppData/**
 .wslconfig
@@ -22,14 +22,14 @@ Documents/**
 .config/waku/**
 {{ end }}
 
-# Linux-only paths — skip on Windows
+# Linux-only paths - skip on Windows
 {{ if ne .chezmoi.os "linux" }}
 .zshrc
 .zshenv
 .oh-my-zsh/**
 {{ end }}
 
-# Linux-only scripts — skip on Windows
+# Linux-only scripts - skip on Windows
 {{ if ne .chezmoi.os "linux" }}
 .chezmoiscripts/linux_*
 .chezmoiscripts/setup-ssh-keys.sh
@@ -40,7 +40,7 @@ Documents/**
 .config/gitea-cli/**
 {{ end }}
 
-# Windows-only scripts — skip on Linux
+# Windows-only scripts - skip on Linux
 {{ if ne .chezmoi.os "windows" }}
 .chezmoiscripts/windows_*
 {{ end }}

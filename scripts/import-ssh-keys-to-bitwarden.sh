@@ -7,8 +7,8 @@
 # Public keys (.pub files) and non-key files (config, known_hosts) are skipped.
 #
 # Requires:
-#   - Bitwarden CLI (bw) — install via the bootstrap script or download the Linux binary from GitHub
-#   - jq               — install via: sudo apt install jq
+#   - Bitwarden CLI (bw) - install via the bootstrap script or download the Linux binary from GitHub
+#   - jq               - install via: sudo apt install jq
 #   - BW_SESSION environment variable set
 #
 # Usage:
@@ -102,13 +102,13 @@ for key_file in "${private_keys[@]}"; do
     printf "  %s" "$key_name"
 
     if echo "$existing_names" | grep -Fxq "$item_name"; then
-        echo " — already in Bitwarden, skipping"
+        echo " - already in Bitwarden, skipping"
         ((skipped++))
         continue
     fi
 
     if [ "$DRY_RUN" = true ]; then
-        echo " — would import"
+        echo " - would import"
         ((imported++))
         continue
     fi
@@ -134,10 +134,10 @@ for key_file in "${private_keys[@]}"; do
     exit_code=$?
 
     if [ $exit_code -eq 0 ]; then
-        echo " — imported"
+        echo " - imported"
         ((imported++))
     else
-        echo " — FAILED: $result"
+        echo " - FAILED: $result"
         ((failed++))
     fi
 done

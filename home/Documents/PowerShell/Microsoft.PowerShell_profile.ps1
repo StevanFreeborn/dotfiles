@@ -20,7 +20,7 @@ if (Test-Path -Path $ProfileDir) {
             }
         }
         else {
-            Write-Warning "Profile initialization lock timed out — another terminal may be loading."
+            Write-Warning "Profile initialization lock timed out - another terminal may be loading."
         }
     }
     finally {

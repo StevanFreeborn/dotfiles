@@ -60,7 +60,7 @@ function Install-GitHubBinary {
 Write-Host ""
 Write-Host "==> Installing manual (non-winget) packages..." -ForegroundColor Cyan
 
-# PowerShell 7 — portable ZIP, deliberately not the Store/winget MSIX build.
+# PowerShell 7 - portable ZIP, deliberately not the Store/winget MSIX build.
 #
 # The MSIX build only exposes pwsh through an app execution alias in
 # %LOCALAPPDATA%\Microsoft\WindowsApps. libuv cannot stat reparse-point aliases,
@@ -106,13 +106,13 @@ if (Test-Path $PwshExe) {
     }
 }
 
-# watchexec — https://github.com/watchexec/watchexec
+# watchexec - https://github.com/watchexec/watchexec
 Install-GitHubBinary -Name "watchexec" -Repo "watchexec/watchexec" -AssetPattern "*x86_64-pc-windows-msvc.zip"
 
-# tree-sitter CLI (required by nvim-treesitter main) — https://github.com/tree-sitter/tree-sitter
+# tree-sitter CLI (required by nvim-treesitter main) - https://github.com/tree-sitter/tree-sitter
 Install-GitHubBinary -Name "tree-sitter" -Repo "tree-sitter/tree-sitter" -AssetPattern "tree-sitter-cli-windows-x64.zip" -BinaryName "tree-sitter.exe"
 
-# Antigravity CLI — https://antigravity.google/cli/
+# Antigravity CLI - https://antigravity.google/cli/
 if (-not (Get-Command agy -ErrorAction SilentlyContinue) -and -not (Test-Path "$LocalBin\agy.exe")) {
     Write-Host "  Installing Antigravity CLI..." -NoNewline
     try {
@@ -126,7 +126,7 @@ if (-not (Get-Command agy -ErrorAction SilentlyContinue) -and -not (Test-Path "$
     Write-Host "  Antigravity CLI already installed" -ForegroundColor DarkGray
 }
 
-# termato — https://github.com/StevanFreeborn/termato
+# termato - https://github.com/StevanFreeborn/termato
 if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
     Write-Host "  Installing termato..." -NoNewline
     try {
@@ -140,7 +140,7 @@ if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
     Write-Host "  termato already installed" -ForegroundColor DarkGray
 }
 
-# Gitea CLI (gt) — https://gitea.com/gitea/cli
+# Gitea CLI (gt) - https://gitea.com/gitea/cli
 $GtExe = Join-Path $env:LOCALAPPDATA "Programs\gitea-cli\gt.exe"
 if (-not (Get-Command gt -ErrorAction SilentlyContinue) -and -not (Test-Path $GtExe)) {
     Write-Host "  Installing Gitea CLI (gt)..." -NoNewline

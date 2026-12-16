@@ -104,12 +104,12 @@ step "Bootstrapping dotfiles with chezmoi..."
 CHEZMOI_SOURCE_DIR="$HOME/.local/share/chezmoi"
 
 if [ -d "$CHEZMOI_SOURCE_DIR/.git" ]; then
-    # Already initialized — pull latest and apply
+    # Already initialized - pull latest and apply
     step "chezmoi already initialized, pulling latest changes..."
     chezmoi update || err "chezmoi update failed."
     ok "Dotfiles updated and applied."
 else
-    # Fresh init — try Gitea first, fall back to GitHub mirror
+    # Fresh init - try Gitea first, fall back to GitHub mirror
     if chezmoi init --apply "$DOTFILES_REPO" 2>/dev/null; then
         ok "Dotfiles applied from Gitea."
     else

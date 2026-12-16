@@ -92,7 +92,7 @@ foreach ($keyFile in $privateKeys) {
 
     # Check for duplicate
     if ($existingNames -contains $itemName) {
-        Write-Host " — already in Bitwarden, skipping" -ForegroundColor DarkGray
+        Write-Host " - already in Bitwarden, skipping" -ForegroundColor DarkGray
         $skipped++
         continue
     }
@@ -122,11 +122,11 @@ foreach ($keyFile in $privateKeys) {
                 throw $result
             }
 
-            Write-Host " — imported" -ForegroundColor Green
+            Write-Host " - imported" -ForegroundColor Green
             $imported++
         }
         catch {
-            Write-Host " — FAILED: $_" -ForegroundColor Red
+            Write-Host " - FAILED: $_" -ForegroundColor Red
             $failed++
         }
     }

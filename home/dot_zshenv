@@ -1,4 +1,4 @@
-# ~/.zshenv — managed by chezmoi
+# ~/.zshenv - managed by chezmoi
 # Loaded for ALL zsh sessions (login, interactive, scripts).
 # Keep this minimal: only environment that must exist everywhere.
 

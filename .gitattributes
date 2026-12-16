@@ -6,7 +6,7 @@
 *.ps1 text eol=crlf
 *.ps1.tmpl text eol=crlf
 
-# JSON and TOML — platform native
+# JSON and TOML - platform native
 *.json text
 *.toml text
 *.tmpl text

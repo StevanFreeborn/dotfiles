@@ -1,5 +1,5 @@
-# ~/.zshrc — managed by chezmoi
-# Linux (Ubuntu/Debian) shell configuration — Oh My Zsh
+# ~/.zshrc - managed by chezmoi
+# Linux (Ubuntu/Debian) shell configuration - Oh My Zsh
 
 # --- Oh My Zsh ---
 export ZSH="$HOME/.oh-my-zsh"

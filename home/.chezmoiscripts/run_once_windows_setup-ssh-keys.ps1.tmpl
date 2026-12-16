@@ -3,7 +3,7 @@
 # Pulls SSH private keys from Bitwarden and writes them to ~/.ssh/.
 #
 # Public keys (.pub files) are committed directly to the repo in dot_ssh/
-# and are applied automatically by chezmoi — no Bitwarden needed for those.
+# and are applied automatically by chezmoi - no Bitwarden needed for those.
 #
 # Requires: bw (Bitwarden CLI) to be logged in and unlocked.
 # To unlock Bitwarden before running chezmoi:
@@ -25,7 +25,7 @@ $bwStatus = (bw status 2>&1 | ConvertFrom-Json).status
 if ($bwStatus -ne "unlocked") {
     Write-Host "locked" -ForegroundColor Yellow
     if ($env:BW_SESSION) {
-        Write-Host "  Session locked — unlocking with BW_SESSION..." -ForegroundColor Yellow
+        Write-Host "  Session locked - unlocking with BW_SESSION..." -ForegroundColor Yellow
         $env:BW_SESSION = bw unlock --raw 2>&1
         $bwStatus = (bw status 2>&1 | ConvertFrom-Json).status
     }

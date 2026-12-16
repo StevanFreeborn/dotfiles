@@ -2,7 +2,7 @@
 
 > One-stop shop to set up and sync my Windows and Linux machines.
 
-Managed with **[chezmoi](https://www.chezmoi.io/)** — cross-platform, idempotent, with native [Bitwarden](https://bitwarden.com/) secret integration.
+Managed with **[chezmoi](https://www.chezmoi.io/)** - cross-platform, idempotent, with native [Bitwarden](https://bitwarden.com/) secret integration.
 
 ## What's managed
 
@@ -24,7 +24,7 @@ Before running bootstrap, complete these **one-time manual steps**:
 1. **Create a Bitwarden account** at [bitwarden.com](https://bitwarden.com)
 2. **Import SSH private keys** into Bitwarden as Secure Notes (see [Storing SSH keys in Bitwarden](#storing-ssh-keys-in-bitwarden))
 
-Everything else — installing chezmoi, Bitwarden CLI, logging in, and applying the dotfiles — is handled by the bootstrap script.
+Everything else - installing chezmoi, Bitwarden CLI, logging in, and applying the dotfiles - is handled by the bootstrap script.
 
 ## Source of truth
 
@@ -35,7 +35,7 @@ The primary repo lives on a self-hosted Gitea server and is mirrored to GitHub:
 | **Primary (Gitea)** | `https://gitea.freeborn.cloud/Stevan/dotfiles` |
 | **Mirror (GitHub)** | `https://github.com/StevanFreeborn/dotfiles`   |
 
-Push changes to Gitea — GitHub is updated automatically via push mirroring.
+Push changes to Gitea - GitHub is updated automatically via push mirroring.
 
 ## Fresh machine setup
 
@@ -58,7 +58,7 @@ The bootstrap script will:
 1. Install missing prerequisites (`curl`/`git` on Linux, or check `winget` on Windows)
 2. Install Bitwarden CLI if not present
 3. Install chezmoi if not present
-4. Prompt for Bitwarden login/unlock (interactive — master password required)
+4. Prompt for Bitwarden login/unlock (interactive - master password required)
 5. Run `chezmoi init --apply` to clone and apply the full dotfiles repo
 
 > **Primary vs. fallback repo:** The script tries the Gitea server first; if unreachable it falls back to the GitHub mirror automatically.
@@ -170,7 +170,7 @@ To add a new package:
 
 1. Find the package ID: `winget search <name>`
 2. Add it to `packages/windows.json`
-3. Run `chezmoi apply` — the install script re-runs because the file hash changed
+3. Run `chezmoi apply` - the install script re-runs because the file hash changed
 
 ### Linux
 
