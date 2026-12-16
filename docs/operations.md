@@ -8,6 +8,8 @@ source of truth.
 - `.chezmoiroot` points chezmoi at `home/`, which is the chezmoi source tree.
 - `packages/`, `scripts/`, `docs/`, and repo tooling stay outside `home/`, so
   they are never applied to the destination.
+- `ssh/automation/` holds automation public keys for reference; they are not
+  applied to any machine.
 - OS-specific files are gated in `.chezmoiignore`; scripts also guard
   themselves at runtime.
 
@@ -20,7 +22,7 @@ locally in `~/.config/chezmoi/chezmoi.toml`:
 [data]
 wsl_memory = "8GB"
 wsl_processors = 4
-ssh_keys = ["id_ed25519", "gitea.freeborn.cloud"]
+ssh_keys = ["id_personal_ed25519", "host_gitea_freeborn_cloud_ed25519"]
 ```
 
 Do not commit machine-local values into the source tree.

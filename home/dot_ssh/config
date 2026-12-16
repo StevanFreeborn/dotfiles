@@ -4,61 +4,73 @@ Host *
 Host bit_bastion
      HostName           	ssh.steva.nz
      User               	stevan
-     IdentityFile       	~/.ssh/stevan@freeborn.cloud
+     IdentitiesOnly        yes
+     IdentityFile       	~/.ssh/id_freeborn_ed25519
 
 Host ftp.stevanfreeborn.com
      HostName           	ftp.stevanfreeborn.com
      User               	u74298126
-     IdentityFile       	~/.ssh/ftp_stevanfreeborn_com
+     IdentitiesOnly        yes
+     IdentityFile       	~/.ssh/host_ftp_stevanfreeborn_com_rsa
 
 Host tangled.org
      Hostname          		tangled.org
      User git
-     IdentityFile      		~/.ssh/tangled
+     IdentitiesOnly        yes
+     IdentityFile      		~/.ssh/host_tangled_org_ed25519
      AddressFamily     		inet
 
 Host macbookair
      HostName          		ssh.macbookair.freeborn.cloud
      User              		stevan
-     IdentityFile      		~/.ssh/macbookair
+     IdentitiesOnly        yes
+     IdentityFile      		~/.ssh/host_macbookair_ed25519
 
 Host macbookpro
      HostName          		ssh.macbookpro.freeborn.cloud
      User              		stevan
-     IdentityFile      		~/.ssh/macbookpro
+     IdentitiesOnly        yes
+     IdentityFile      		~/.ssh/host_macbookpro_ed25519
 
 Host tinker
      HostName 	       		ssh.freeborn.cloud
      User     	       		stevan
-     IdentityFile      		~/.ssh/zenbook_tinker
+     IdentitiesOnly        yes
+     IdentityFile      		~/.ssh/host_tinker_rsa
 
 Host gitea.freeborn.cloud
      HostName          		ssh.freeborn.cloud
      User              		git
      Port              		2222
-     IdentityFile      		~/.ssh/gitea.freeborn.cloud
+     IdentitiesOnly        yes
+     IdentityFile      		~/.ssh/host_gitea_freeborn_cloud_ed25519
 
 Host github.com
      HostName 	       		github.com
      User     	       		git
-     IdentityFile      		~/.ssh/id_ed25519
+     IdentitiesOnly        yes
+     IdentityFile      		~/.ssh/id_personal_ed25519
 
 Host zephyrus
      HostName             zephyrus.freeborn.cloud
      User                 stevan
-     IdentityFile         ~/.ssh/zephyrus
+     IdentitiesOnly        yes
+     IdentityFile         ~/.ssh/host_zephyrus_ed25519
 
 Host legion
      HostName             legion.freeborn.cloud
      User                 stevan
-     IdentityFile         ~/.ssh/legion.freeborn.cloud
+     IdentitiesOnly        yes
+     IdentityFile         ~/.ssh/host_legion_ed25519
 
 Host truenas
      HostName             ssh.truenas.freeborn.cloud
      User                 stevan
-     IdentityFile         ~/.ssh/truenas
+     IdentitiesOnly        yes
+     IdentityFile         ~/.ssh/host_truenas_ed25519
 
 Host g9
      HostName             g9.freeborn.cloud
      User                 sfree
-     IdentityFile         ~/.ssh/id_ed25519
+     IdentitiesOnly        yes
+     IdentityFile         ~/.ssh/id_personal_ed25519

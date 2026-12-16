@@ -21,6 +21,9 @@ jobs:
       - name: Shell scripts
         run: bash scripts/check-shell.sh
 
+      - name: SSH key inventory
+        run: bash scripts/check-ssh-keys.sh
+
       - name: Templates
         run: bash scripts/check-templates.sh
 

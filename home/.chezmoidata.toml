@@ -14,7 +14,8 @@ wsl_memory = "4GB"
 wsl_processors = 2
 
 # SSH key set for this machine.
-# "all" applies and fetches every key in home/dot_ssh.
+# "all" applies and fetches every key in home/dot_ssh. Automation keys live in
+# ssh/automation and are never applied.
 # Set a list of key names (without .pub) to limit pub keys and Bitwarden fetches,
-# for example: ssh_keys = ["id_ed25519", "gitea.freeborn.cloud"]
+# for example: ssh_keys = ["id_personal_ed25519", "host_gitea_freeborn_cloud_ed25519"]
 ssh_keys = "all"
