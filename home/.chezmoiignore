@@ -13,21 +13,6 @@
 **/.git/**
 AppData/Local/nvim/.exe/**
 
-# chezmoi internal
-.chezmoiroot
-
-# Repo-only files — don't apply these to the home directory
-README.md
-packages
-scripts
-docs
-.editorconfig
-.pre-commit-config.yaml
-.gitea
-.github
-.gitattributes
-.gitignore
-
 # Windows-only paths — skip on Linux
 {{ if ne .chezmoi.os "windows" }}
 AppData/**

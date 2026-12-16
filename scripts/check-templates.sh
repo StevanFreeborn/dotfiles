@@ -20,7 +20,7 @@ EOF
 failures=0
 while IFS= read -r file; do
     case "$file" in
-        ./.chezmoi.toml.tmpl) continue ;;
+        */.chezmoi.toml.tmpl) continue ;;
     esac
 
     if ! chezmoi --config "$config" --config-format toml --source . execute-template < "$file" > /dev/null; then

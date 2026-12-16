@@ -4,7 +4,7 @@
 # This script re-runs whenever packages/windows.json changes.
 #
 # Hash of packages file (forces re-run on change):
-# {{ include "packages/windows.json" | sha256sum }}
+# {{ include "../packages/windows.json" | sha256sum }}
 # waku_source={{ .waku_source | default "fork" }}
 # waku_branch=fork
 
@@ -16,7 +16,7 @@ $script:Failures = 0
 Write-Host "==> Installing packages via winget..." -ForegroundColor Cyan
 
 # Use the chezmoi source packages file directly
-$sourcePackages = "{{ .chezmoi.sourceDir }}/packages/windows.json"
+$sourcePackages = "{{ .chezmoi.workingTree }}/packages/windows.json"
 $sourcePackages = [System.IO.Path]::GetFullPath($sourcePackages)
 
 if (-not (Test-Path $sourcePackages)) {

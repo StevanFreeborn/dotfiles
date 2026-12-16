@@ -5,7 +5,7 @@
 # This script re-runs whenever packages/linux.txt changes.
 #
 # Hash of packages file (forces re-run on change):
-# {{ include "packages/linux.txt" | sha256sum }}
+# {{ include "../packages/linux.txt" | sha256sum }}
 
 set -euo pipefail
 
@@ -14,13 +14,13 @@ if [ "$(uname -s)" != "Linux" ]; then
     exit 0
 fi
 
-CHEZMOI_SOURCE_DIR="{{ .chezmoi.sourceDir }}"
+CHEZMOI_WORKING_TREE="{{ .chezmoi.workingTree }}"
 
 echo "==> Updating apt package index..."
 sudo apt-get update -q || echo "Warning: apt update had non-critical errors"
 
 echo "==> Installing apt packages..."
-apt_packages=$(grep -v '^#' "$CHEZMOI_SOURCE_DIR/packages/linux.txt" | grep -v '^$' | tr '\n' ' ')
+apt_packages=$(grep -v '^#' "$CHEZMOI_WORKING_TREE/packages/linux.txt" | grep -v '^$' | tr '\n' ' ')
 # shellcheck disable=SC2086
 sudo apt-get install -y $apt_packages
 

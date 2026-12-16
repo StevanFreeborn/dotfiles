@@ -5,9 +5,9 @@ source of truth.
 
 ## Layout
 
-- The repo root is the chezmoi source directory.
-- `packages/`, `scripts/`, and `docs/` are repo-only helpers and are excluded
-  from the destination via `.chezmoiignore`.
+- `.chezmoiroot` points chezmoi at `home/`, which is the chezmoi source tree.
+- `packages/`, `scripts/`, `docs/`, and repo tooling stay outside `home/`, so
+  they are never applied to the destination.
 - OS-specific files are gated in `.chezmoiignore`; scripts also guard
   themselves at runtime.
 

@@ -158,7 +158,7 @@ pointing at [github.com/StevanFreeborn/nvim-config](https://github.com/StevanFre
 
 - **To edit nvim config:** commit changes directly to the `nvim-config` repo
 - **To pull latest nvim config:** `chezmoi update` (refreshes weekly automatically, or on every apply if within the refresh window)
-- **External definition:** `.chezmoiexternal.toml.tmpl`
+- **External definition:** the chezmoi external config
 
 ## Package management
 
@@ -174,7 +174,7 @@ To add a new package:
 
 ### Linux
 
-Apt packages are listed in [`packages/linux.txt`](packages/linux.txt). Additional tools (Go, Rust, NVM, Neovim, etc.) are installed via the [`run_onchange_linux_install-packages.sh.tmpl`](.chezmoiscripts/run_onchange_linux_install-packages.sh.tmpl) script.
+Apt packages are listed in [`packages/linux.txt`](packages/linux.txt). Additional tools (Go, Rust, NVM, Neovim, etc.) are installed by the Linux `run_onchange_` scripts.
 
 ## Secret management
 
@@ -232,7 +232,7 @@ wsl --shutdown
 
 The theme file lives at `~/.config/oh-my-posh/theme.omp.json` on Windows. The PowerShell profile references this path.
 
-To change the theme, edit `dot_config/oh-my-posh/theme.omp.json` in the chezmoi source and apply.
+To change the theme, edit the Oh My Posh theme in the chezmoi source and apply.
 
 ## Troubleshooting
 
@@ -245,5 +245,5 @@ To change the theme, edit `dot_config/oh-my-posh/theme.omp.json` in the chezmoi 
 **Neovim complains about missing plugins on a fresh machine**  
 → Open nvim and run `:Lazy sync` to install all plugins via lazy.nvim.
 
-**`dot_gitconfig.tmpl` prompts for name/email**  
+**The Git config template prompts for name/email**  
 → These are set once and stored in `~/.config/chezmoi/chezmoi.toml`. Delete that file to re-enter them.
