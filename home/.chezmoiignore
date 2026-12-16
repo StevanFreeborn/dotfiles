@@ -44,3 +44,12 @@ Documents/**
 {{ if ne .chezmoi.os "windows" }}
 .chezmoiscripts/windows_*
 {{ end }}
+
+# Limit SSH public keys to the selected set (see .chezmoidata.toml).
+# Excludes take priority, so the listed keys stay managed.
+{{ if not (kindIs "string" .ssh_keys) }}
+.ssh/*.pub
+{{ range .ssh_keys }}
+!.ssh/{{ . }}.pub
+{{ end }}
+{{ end }}

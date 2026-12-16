@@ -21,6 +21,7 @@ locally in `~/.config/chezmoi/chezmoi.toml`:
 ollama_host = "localhost"
 wsl_memory = "8GB"
 wsl_processors = 4
+ssh_keys = ["id_ed25519", "gitea.freeborn.cloud"]
 ```
 
 Do not commit machine-local values into the source tree.
@@ -29,6 +30,9 @@ Do not commit machine-local values into the source tree.
 
 - Private SSH keys are stored in Bitwarden as Secure Notes named
   `SSH Key - <filename>`.
+- `ssh_keys` in `.chezmoidata.toml` controls which keys are applied and fetched.
+  `"all"` is the default; set a list of key names (without `.pub`) to limit a
+  machine.
 - Unlock before applying: `export BW_SESSION=$(bw unlock --raw)` or the
   PowerShell equivalent.
 - Never commit private keys or tokens. Public keys are fine.

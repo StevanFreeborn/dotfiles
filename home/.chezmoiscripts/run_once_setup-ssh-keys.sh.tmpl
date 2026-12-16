@@ -68,12 +68,16 @@ write_key() {
     echo "  Wrote: $key_path"
 }
 
-# Derive private key names from the public key files in dot_ssh/
+# Derive private key names from the public key files selected for this machine.
 CHEZMOI_SOURCE_DIR="{{ .chezmoi.sourceDir }}"
-for pub_file in "$CHEZMOI_SOURCE_DIR/dot_ssh"/*.pub; do
+{{ if kindIs "string" .ssh_keys }}for pub_file in "$CHEZMOI_SOURCE_DIR/dot_ssh"/*.pub; do
     [ -f "$pub_file" ] || continue
     key_name=$(basename "$pub_file" .pub)
     write_key "$key_name" "SSH Key - $key_name"
 done
+{{ else }}for key_name in{{ range .ssh_keys }} {{ . | quote }}{{ end }}; do
+    write_key "$key_name" "SSH Key - $key_name"
+done
+{{ end }}
 
 echo "==> SSH key setup complete!"

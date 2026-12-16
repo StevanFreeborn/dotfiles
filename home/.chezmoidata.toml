@@ -12,3 +12,9 @@ ollama_host = "zephyrus.freeborn.cloud"
 # WSL2 resource limits written to ~/.wslconfig.
 wsl_memory = "4GB"
 wsl_processors = 2
+
+# SSH key set for this machine.
+# "all" applies and fetches every key in home/dot_ssh.
+# Set a list of key names (without .pub) to limit pub keys and Bitwarden fetches,
+# for example: ssh_keys = ["id_ed25519", "gitea.freeborn.cloud"]
+ssh_keys = "all"

@@ -66,11 +66,18 @@ function Write-Key($name, $bwItemName) {
     }
 }
 
-# Derive private key names from the public key files in dot_ssh/
+# Derive private key names from the public key files selected for this machine.
 $chezmoiSourceDir = "{{ .chezmoi.sourceDir }}"
-Get-ChildItem "$chezmoiSourceDir\dot_ssh\*.pub" | ForEach-Object {
+{{ if kindIs "string" .ssh_keys }}Get-ChildItem "$chezmoiSourceDir\dot_ssh\*.pub" | ForEach-Object {
     $keyName = $_.BaseName
     Write-Key $keyName "SSH Key - $keyName"
 }
+{{ else }}$keyNames = @(
+{{ range .ssh_keys }}    {{ . | quote }}
+{{ end }})
+foreach ($keyName in $keyNames) {
+    Write-Key $keyName "SSH Key - $keyName"
+}
+{{ end }}
 
 Write-Host "==> SSH key setup complete!" -ForegroundColor Cyan
