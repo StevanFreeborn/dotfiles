@@ -10,8 +10,11 @@ desktop.ini
 .idea/
 
 # Local tool and agent state
-.claude/settings.local.json
 .continue/
+
+# .NET local configuration
+appsettings*.json
+!appsettings.Example.json
 
 # Secrets and logs
 .env
