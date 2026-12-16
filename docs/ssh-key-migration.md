@@ -41,6 +41,10 @@ These moved to `ssh/automation/`. They are reference-only and are not applied to
 | `awsinspectorpoc.stevanfreeborn.com_github_actions` | `ci_github_awsinspectorpoc_ed25519` | ED25519 | `SHA256:bbvktR3UqQV6nSDqnEPaW0KzGIWqBLXlniMq3HkWUiU` | `sfree@g9` |
 | `blog.stevanfreeborn.com_github_actions` | `ci_github_blog_rsa` | RSA | `SHA256:pktTQrpTRAikgaIdrdIm2PDS+CQdak2TjYWhSzOtNL8` | `sfree@zenbook` |
 | `commands_github_actions` | `ci_github_commands_ed25519` | ED25519 | `SHA256:i0UyDHhOlGG3TZzLxuEEGY+ab1xkWL4fWsQ10DQazQE` | `sfree@zenbook` |
+| `criminalmindsapi.stevanfreeborn.com_github_actions` | `ci_github_criminalmindsapi_ed25519` | ED25519 | `SHA256:zDq18pVisxkP/MNYGbB+Cv1iwO+S5BB45wSKG+UgcLo` | `sfree@g9` |
+| `evidence_generator_github_actions` | `ci_github_evidence_generator_ed25519` | ED25519 | `SHA256:qr3dRwhmkRr9hDfIeMIlEkU1R9L8BctdPztlOiDcFek` | `sfree@g9` |
+| `resume.stevanfreeborn.com_github_actions` | `ci_github_resume_ed25519` | ED25519 | `SHA256:2/BaEyEe+o1K7mwSxi9L1CPsQRoagJpD3rM9cE2hww8` | `sfree@g9` |
+| `stevanfreeborn.com_github_actions` | `ci_github_stevanfreeborn_com_ed25519` | ED25519 | `SHA256:fIVEXKdvzdK0jtsH3PLqfkvj3vdJkZUYKvzy9QnAxjg` | `sfree@g9` |
 | `fiscalos.freeborn.cloud_github_actions` | `ci_github_fiscalos_ed25519` | ED25519 | `SHA256:I5kaI85fyiWTKYt25aOVSjWx6MzjkoG2MzEQBRoefZg` | `sfree@g9` |
 | `go-grind.stevanfreeborn.com_github_actions` | `ci_github_go_grind_ed25519` | ED25519 | `SHA256:lw7dN/x6q2nOSoxbYKy6p6jI8bMSUmSGYiIzm5JYS1k` | `sfree@g9` |
 | `groundsforsupport.stevanfreeborn.com_github_actions` | `ci_github_groundsforsupport_ed25519` | ED25519 | `SHA256:cY6jGsjl5nAzR7aMVjmVOj7fyLPbXOukY1vcOrffrpY` | `sfree@g9` |
@@ -77,5 +81,7 @@ and their Bitwarden items should be deleted, not renamed or re-imported:
 - `SSH Key - myanalytics.stevanfreeborn.com`
 - `SSH Key - ssh.freeborn.cloud`
 - `SSH Key - onspring_qa_playwright_reports_render`
+- `SSH Key - tanged`
+- `SSH Key - tinker`
 
 Delete `~/.ssh/retired/` once you have confirmed nothing still uses them.
