@@ -75,7 +75,8 @@ fi
 
 # --- Bitwarden login ---
 step "Checking Bitwarden login status..."
-BW_STATUS=$(bw status 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('status','unauthenticated'))" 2>/dev/null || echo "unauthenticated")
+BW_STATUS=$(bw status 2>/dev/null | sed -n 's/.*"status":"\([^"]*\)".*/\1/p')
+BW_STATUS=${BW_STATUS:-unauthenticated}
 
 if [ "$BW_STATUS" != "unlocked" ]; then
     if [ "$BW_STATUS" = "unauthenticated" ]; then
