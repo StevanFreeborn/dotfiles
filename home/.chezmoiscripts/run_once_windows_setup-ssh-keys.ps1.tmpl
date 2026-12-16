@@ -19,6 +19,19 @@ Write-Host "==> Setting up SSH keys from Bitwarden..." -ForegroundColor Cyan
 $SshDir = Join-Path $env:USERPROFILE ".ssh"
 New-Item -ItemType Directory -Force $SshDir | Out-Null
 
+# Bitwarden CLI may be installed by WinGet without being on PATH.
+if (-not (Get-Command bw -ErrorAction SilentlyContinue)) {
+    $bwDir = Get-ChildItem (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages") `
+        -Directory -Filter "Bitwarden.CLI_*" -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+    if ($bwDir) { $env:PATH = "$($bwDir.FullName);$env:PATH" }
+}
+
+if (-not (Get-Command bw -ErrorAction SilentlyContinue)) {
+    Write-Warning "Bitwarden CLI (bw) not found; skipping SSH key setup."
+    exit 0
+}
+
 # Verify Bitwarden is unlocked before fetching keys
 Write-Host "  Checking Bitwarden vault status... " -NoNewline
 $bwStatus = (bw status 2>&1 | ConvertFrom-Json).status

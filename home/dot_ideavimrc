@@ -1,0 +1,18 @@
+let mapleader=" "
+
+set scrolloff=5
+set incsearch
+set relativenumber
+set clipboard="unnamedplus"
+
+map <leader>r <Action>(RenameElement)
+map fg <Action>(TextSearchAction)
+map <C-p> <Action>(GotoFile)
+map gd <Action>(GotoDeclaration)
+map gi <Action>(ReSharperGotoImplementation)
+map gr <Action>(FindUsages)
+map <leader>gf <Action>(ReformatCode)
+map <leader>ca <Action>(ShowIntentionActions)
+map <leader>e <Action>(ShowErrorDescription)
+map <leader>ea <Action>(ActivateProblemsViewToolWindow)
+map <leader>z <Action>(ToggleDistractionFreeMode)
