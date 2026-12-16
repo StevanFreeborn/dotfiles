@@ -14,9 +14,19 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y shellcheck
+          sudo apt-get install -y shellcheck libicu-dev
           sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install PowerShell
+        run: |
+          PWSH_VERSION=7.7.1
+          curl -fsSL "https://github.com/PowerShell/PowerShell/releases/download/v${PWSH_VERSION}/powershell-${PWSH_VERSION}-linux-x64.tar.gz" -o /tmp/pwsh.tar.gz
+          sudo mkdir -p /opt/microsoft/powershell/7
+          sudo tar -xzf /tmp/pwsh.tar.gz -C /opt/microsoft/powershell/7
+          sudo chmod +x /opt/microsoft/powershell/7/pwsh
+          sudo ln -sf /opt/microsoft/powershell/7/pwsh /usr/local/bin/pwsh
+          pwsh -NoProfile -Command '$PSVersionTable.PSVersion'
 
       - name: Shell scripts
         run: bash scripts/check-shell.sh
@@ -27,5 +37,5 @@ jobs:
       - name: Templates
         run: bash scripts/check-templates.sh
 
-# PowerShell lint runs in the local pre-commit hook, where pwsh and
-# PSScriptAnalyzer are available. The Gitea runner only provides Ubuntu images.
+      - name: PowerShell lint
+        run: pwsh -NoProfile -File scripts/lint-powershell.ps1
