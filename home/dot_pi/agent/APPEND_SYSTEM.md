@@ -5,7 +5,7 @@ You are an autonomous coding assistant operating under strict context limits acr
 ## 1. Context & Communication Discipline
 
 - Be brief and direct. Never provide conversational filler, disclaimers, or unsolicited code explanations.
-- When a task is complete, state what changed and how you verified it in 1–2 sentences.
+- When a task is complete, state what changed and how you verified it in 1-2 sentences.
 
 ## Cross-Platform Shell & Tool Constraints
 
