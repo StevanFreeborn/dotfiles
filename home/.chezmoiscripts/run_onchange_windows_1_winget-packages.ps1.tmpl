@@ -1,0 +1,99 @@
+#!/usr/bin/env pwsh
+# run_onchange_windows_1_winget-packages.ps1.tmpl
+# Installs packages from packages/windows.json via winget and fixes PATH for
+# tools whose installers do not do it themselves.
+# Re-runs whenever packages/windows.json changes.
+#
+# Hash of packages file (forces re-run on change):
+# {{ include "../packages/windows.json" | sha256sum }}
+
+if ($env:OS -ne "Windows_NT") { exit 0 }
+
+$ErrorActionPreference = "Continue"
+$script:Failures = 0
+
+Write-Host "==> Installing packages via winget..." -ForegroundColor Cyan
+
+$sourcePackages = "{{ .chezmoi.workingTree }}/packages/windows.json"
+$sourcePackages = [System.IO.Path]::GetFullPath($sourcePackages)
+
+if (-not (Test-Path $sourcePackages)) {
+    Write-Warning "packages/windows.json not found at: $sourcePackages"
+    exit 1
+}
+
+$packageList = Get-Content $sourcePackages -Raw | ConvertFrom-Json
+$packages = $packageList.Sources[0].Packages
+
+$installed = 0
+$skipped = 0
+$failed = 0
+
+foreach ($pkg in $packages) {
+    $id = $pkg.PackageIdentifier
+    Write-Host "  Checking $id..." -NoNewline
+
+    $check = winget list --id $id --exact --accept-source-agreements 2>$null | Select-String $id
+
+    if ($check) {
+        Write-Host " already installed" -ForegroundColor DarkGray
+        $skipped++
+        continue
+    }
+
+    Write-Host " installing..." -NoNewline
+    winget install --id $id --exact --silent --accept-package-agreements --accept-source-agreements 2>&1 | Out-Null
+
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host " done" -ForegroundColor Green
+        $installed++
+    } else {
+        Write-Host " FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+        $script:Failures++
+        $failed++
+    }
+}
+
+Write-Host ""
+Write-Host "==> Package install complete: $installed installed, $skipped already present, $failed failed" -ForegroundColor Cyan
+
+# =============================================================================
+# Package-managed CLI tools
+# =============================================================================
+
+# 7-Zip and GnuWin32 do not add their binaries to PATH during install.
+# Bitwarden CLI installs under a WinGet package directory that is not on PATH.
+$BitwardenDir = Get-ChildItem (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages") `
+    -Directory -Filter "Bitwarden.CLI_*" -ErrorAction SilentlyContinue |
+    Select-Object -First 1
+
+$ToolPaths = @(
+    "C:\Program Files\7-Zip",
+    "C:\Program Files (x86)\GnuWin32\bin",
+    (Join-Path $env:LOCALAPPDATA "Programs\gitea-cli")
+)
+if ($BitwardenDir) {
+    $ToolPaths += $BitwardenDir.FullName
+}
+
+$userPath = [Environment]::GetEnvironmentVariable("PATH", "User")
+$pathEntries = @($userPath -split ";" | Where-Object { $_ -and $_.Trim() -ne "" })
+$changed = $false
+
+foreach ($toolPath in $ToolPaths) {
+    if ((Test-Path $toolPath) -and ($pathEntries -notcontains $toolPath)) {
+        $pathEntries += $toolPath
+        $changed = $true
+    }
+}
+
+if ($changed) {
+    [Environment]::SetEnvironmentVariable("PATH", ($pathEntries -join ";"), "User")
+    $env:PATH = "$env:PATH;$($ToolPaths -join ";")"
+    Write-Host "  Added package tool directories to user PATH." -ForegroundColor Green
+}
+
+if ($failed -gt 0 -or $script:Failures -gt 0) {
+    Write-Host "==> Completed with failures; review the output above." -ForegroundColor Red
+    exit 1
+}

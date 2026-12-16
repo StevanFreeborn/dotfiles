@@ -1,16 +1,93 @@
 #!/usr/bin/env pwsh
 # run_onchange_after_windows_z_configure-waku.ps1.tmpl
-# Runs AFTER packages install and dotfiles apply, so waku/wakuc and keys.conf/wallpaper.png exist.
+# Installs/updates waku, then configures it. Runs AFTER package installs and
+# dotfiles apply, so waku/wakuc and keys.conf/wallpapers exist.
 # waku_source={{ .waku_source | default "fork" }}
 
 if ($env:OS -ne "Windows_NT") { exit 0 }
 
 $ErrorActionPreference = "Continue"
+$script:Failures = 0
 
 Write-Host "==> Configuring waku ({{ .waku_source | default "fork" }})..." -ForegroundColor Cyan
 
 $WakuDir = Join-Path $env:LOCALAPPDATA "Programs\waku"
 $WinApps = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps"
+
+{{- if eq (.waku_source | default "fork") "fork" }}
+$wakuBranch = "fork"
+$wakuExe = Join-Path $WakuDir "waku.exe"
+$runIdFile = Join-Path $WakuDir ".run-id"
+$installedRunId = if (Test-Path $runIdFile) { (Get-Content $runIdFile -Raw).Trim() } else { "" }
+$latestRunId = gh run list -R StevanFreeborn/waku -b $wakuBranch -s success -L 1 --json databaseId -q '.[0].databaseId' 2>$null
+
+if (-not $latestRunId) {
+    Write-Warning "  No successful CI run found for StevanFreeborn/waku ($wakuBranch); skipping waku update."
+} elseif (-not (Test-Path $wakuExe) -or $installedRunId -ne $latestRunId) {
+    Write-Host "  Installing waku (fork: $wakuBranch, run $latestRunId)..." -NoNewline
+    try {
+        $wakuArch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
+        $tmpWaku = Join-Path $env:TEMP "waku-ci-$latestRunId"
+        Remove-Item $tmpWaku -Recurse -Force -ErrorAction SilentlyContinue
+        gh run download $latestRunId -R StevanFreeborn/waku -p "*$wakuArch*" -D $tmpWaku
+        $exeDir = (Get-ChildItem -Path $tmpWaku -Recurse -Filter "waku.exe" | Select-Object -First 1).DirectoryName
+        if (-not $exeDir) { throw "waku.exe not found in downloaded artifact" }
+
+        # Stop running waku/wakukeys so Windows doesn't lock binaries during overwrite
+        $wakucExe = Join-Path $WakuDir "wakuc.exe"
+        $wakukeysExe = Join-Path $WakuDir "wakukeys.exe"
+        if (Test-Path $wakucExe) { & $wakucExe quit 2>$null | Out-Null }
+        if (Test-Path $wakukeysExe) { & $wakukeysExe stop 2>$null | Out-Null }
+        Start-Sleep -Milliseconds 500
+        Get-Process -Name waku, wakukeys -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+
+        New-Item -ItemType Directory -Force $WakuDir | Out-Null
+        Copy-Item "$exeDir\*" $WakuDir -Recurse -Force
+        Set-Content -Path $runIdFile -Value $latestRunId -NoNewline
+        Remove-Item $tmpWaku -Recurse -Force -ErrorAction SilentlyContinue
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
+    }
+} else {
+    Write-Host "  waku (fork: $wakuBranch, run $installedRunId) already up to date" -ForegroundColor DarkGray
+}
+
+# Prepend fork waku dir ahead of WindowsApps so waku/wakuc/wakukeys resolve to the fork build
+if (Test-Path (Join-Path $WakuDir "waku.exe")) {
+    $userPathNow = [Environment]::GetEnvironmentVariable("PATH", "User")
+    $entries = ($userPathNow -split ';') | Where-Object { $_ -and $_.Trim() -ne '' -and $_.TrimEnd('\') -ne $WakuDir.TrimEnd('\') }
+    $desired = (@($WakuDir) + $entries) -join ';'
+    if ($desired -ne $userPathNow) {
+        [Environment]::SetEnvironmentVariable("PATH", $desired, "User")
+    }
+    $env:PATH = "$WakuDir;$env:PATH"
+}
+{{- else }}
+# Remove fork waku dir from User PATH if switching back to upstream MSIX
+$userPathNow = [Environment]::GetEnvironmentVariable("PATH", "User")
+$entries = ($userPathNow -split ';') | Where-Object { $_ -and $_.Trim() -ne '' -and $_.TrimEnd('\') -ne $WakuDir.TrimEnd('\') }
+$desired = $entries -join ';'
+if ($desired -ne $userPathNow) {
+    [Environment]::SetEnvironmentVariable("PATH", $desired, "User")
+}
+
+if (-not (Get-AppxPackage -Name "JanDeDobbeleer.Waku" -ErrorAction SilentlyContinue)) {
+    Write-Host "  Installing waku (upstream MSIX)..." -NoNewline
+    try {
+        $wakuArch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
+        Add-AppxPackage -AppInstallerFile "https://github.com/JanDeDobbeleer/waku/releases/latest/download/waku-$wakuArch.appinstaller"
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
+    }
+} else {
+    Write-Host "  waku (upstream) already installed" -ForegroundColor DarkGray
+}
+{{- end }}
+
 {{- if eq (.waku_source | default "fork") "fork" }}
 if (Test-Path (Join-Path $WakuDir "wakuc.exe")) {
     $env:PATH = "$WakuDir;$env:PATH"
@@ -38,4 +115,8 @@ public class WakuWallpaper {
 '@ -ErrorAction SilentlyContinue
     [WakuWallpaper]::SystemParametersInfo(20, 0, $wallpaper, 3) | Out-Null
     Write-Host "  Desktop wallpaper set to $wallpaper" -ForegroundColor Green
+}
+
+if ($script:Failures -gt 0) {
+    exit 1
 }

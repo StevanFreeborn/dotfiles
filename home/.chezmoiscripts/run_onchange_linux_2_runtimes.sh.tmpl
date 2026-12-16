@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# run_onchange_linux_2_runtimes.sh
+# Installs language runtimes and version managers (Go, Rust, NVM, .NET).
+
+set -euo pipefail
+
+if [ "$(uname -s)" != "Linux" ]; then
+    echo "Skipping: Linux only."
+    exit 0
+fi
+
+# --- Go ---
+GO_VERSION=$(curl -fsSL "https://go.dev/dl/?mode=json" | python3 -c "import sys,json; print(json.load(sys.stdin)[0]['version'].lstrip('go'))")
+if ! command -v go &>/dev/null || [[ "$(go version 2>/dev/null | awk '{print $3}' | tr -d 'go')" != "$GO_VERSION" ]]; then
+    echo "==> Installing Go $GO_VERSION..."
+    curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" -o /tmp/go.tar.gz
+    sudo rm -rf /usr/local/go
+    sudo tar -C /usr/local -xzf /tmp/go.tar.gz
+    rm /tmp/go.tar.gz
+else
+    echo "==> Go already installed"
+fi
+
+# --- Rust ---
+if ! command -v rustup &>/dev/null; then
+    echo "==> Installing Rust via rustup..."
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+    # shellcheck disable=SC1091
+    source "$HOME/.cargo/env"
+else
+    echo "==> Rust already installed"
+fi
+
+# --- NVM (Node Version Manager) ---
+if [ ! -d "$HOME/.nvm" ]; then
+    echo "==> Installing NVM..."
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+    export NVM_DIR="$HOME/.nvm"
+    # shellcheck disable=SC1091
+    [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+    nvm install --lts
+else
+    echo "==> NVM already installed"
+fi
+
+# --- .NET SDK (8 + 10) ---
+# Uses Microsoft's official dotnet-install.sh script
+DOTNET_INSTALL_DIR="$HOME/.dotnet"
+DOTNET_SCRIPT=$(mktemp /tmp/dotnet-install-XXXXXX.sh)
+curl -fsSL https://dot.net/v1/dotnet-install.sh -o "$DOTNET_SCRIPT"
+chmod +x "$DOTNET_SCRIPT"
+
+for DOTNET_CHANNEL in "8.0" "10.0"; do
+    MAJOR="${DOTNET_CHANNEL%%.*}"
+    DOTNET_VERSION_INSTALLED=$(find "$DOTNET_INSTALL_DIR/sdk" -maxdepth 1 -name "${MAJOR}.*" 2>/dev/null | head -1 || echo "")
+    if [ -z "$DOTNET_VERSION_INSTALLED" ]; then
+        echo "==> Installing .NET SDK $DOTNET_CHANNEL..."
+        "$DOTNET_SCRIPT" --channel "$DOTNET_CHANNEL" --install-dir "$DOTNET_INSTALL_DIR"
+    else
+        echo "==> .NET SDK $DOTNET_CHANNEL already installed"
+    fi
+done
+
+rm -f "$DOTNET_SCRIPT"
+
+echo "==> Runtime installation complete!"

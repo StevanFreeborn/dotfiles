@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
-# run_onchange_linux_install-packages.sh
-# Installs packages on Ubuntu/Debian via apt and manual installs for tools
-# not available (or outdated) in apt.
-# This script re-runs whenever packages/linux.txt changes.
-#
-# Hash of packages file (forces re-run on change):
-# {{ include "../packages/linux.txt" | sha256sum }}
+# run_onchange_linux_3_cli-tools.sh
+# Installs CLI tools and services that are not in the apt package list.
 
 set -euo pipefail
 
@@ -14,80 +9,12 @@ if [ "$(uname -s)" != "Linux" ]; then
     exit 0
 fi
 
-CHEZMOI_WORKING_TREE="{{ .chezmoi.workingTree }}"
-
-echo "==> Updating apt package index..."
-sudo apt-get update -q || echo "Warning: apt update had non-critical errors"
-
-echo "==> Installing apt packages..."
-apt_packages=$(grep -v '^#' "$CHEZMOI_WORKING_TREE/packages/linux.txt" | grep -v '^$' | tr '\n' ' ')
-# shellcheck disable=SC2086
-sudo apt-get install -y $apt_packages
-
 # --- Tailscale ---
 if ! command -v tailscale &>/dev/null; then
     echo "==> Installing Tailscale..."
     curl -fsSL https://tailscale.com/install.sh | sh
 else
     echo "==> Tailscale already installed"
-fi
-
-# --- Go ---
-GO_VERSION=$(curl -fsSL "https://go.dev/dl/?mode=json" | python3 -c "import sys,json; print(json.load(sys.stdin)[0]['version'].lstrip('go'))")
-if ! command -v go &>/dev/null || [[ "$(go version 2>/dev/null | awk '{print $3}' | tr -d 'go')" != "$GO_VERSION" ]]; then
-    echo "==> Installing Go $GO_VERSION..."
-    curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" -o /tmp/go.tar.gz
-    sudo rm -rf /usr/local/go
-    sudo tar -C /usr/local -xzf /tmp/go.tar.gz
-    rm /tmp/go.tar.gz
-else
-    echo "==> Go already installed"
-fi
-
-# --- Rust ---
-if ! command -v rustup &>/dev/null; then
-    echo "==> Installing Rust via rustup..."
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
-    source "$HOME/.cargo/env"
-else
-    echo "==> Rust already installed"
-fi
-
-# --- NVM (Node Version Manager) ---
-if [ ! -d "$HOME/.nvm" ]; then
-    echo "==> Installing NVM..."
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-    export NVM_DIR="$HOME/.nvm"
-    # shellcheck disable=SC1091
-    [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
-    nvm install --lts
-else
-    echo "==> NVM already installed"
-fi
-
-# --- Oh My Zsh ---
-if [ ! -d "$HOME/.oh-my-zsh" ]; then
-    echo "==> Installing Oh My Zsh..."
-    RUNZSH=no CHSH=no sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-else
-    echo "==> Oh My Zsh already installed"
-fi
-
-# --- Oh My Zsh plugins ---
-ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
-
-if [ ! -d "$ZSH_CUSTOM/plugins/zsh-autosuggestions" ]; then
-    echo "==> Installing zsh-autosuggestions..."
-    git clone https://github.com/zsh-users/zsh-autosuggestions "$ZSH_CUSTOM/plugins/zsh-autosuggestions"
-else
-    echo "==> zsh-autosuggestions already installed"
-fi
-
-if [ ! -d "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" ]; then
-    echo "==> Installing zsh-syntax-highlighting..."
-    git clone https://github.com/zsh-users/zsh-syntax-highlighting "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
-else
-    echo "==> zsh-syntax-highlighting already installed"
 fi
 
 # --- Neovim ---
@@ -242,6 +169,7 @@ else
     echo "==> Docker already installed"
 fi
 
+# --- Deno ---
 if ! command -v deno &>/dev/null; then
     echo "==> Installing Deno..."
     curl -fsSL https://deno.land/install.sh | sh -s -- -y
@@ -259,25 +187,4 @@ else
     sudo yt-dlp -U || true
 fi
 
-# --- .NET SDK (8 + 10) ---
-# Uses Microsoft's official dotnet-install.sh script
-DOTNET_INSTALL_DIR="$HOME/.dotnet"
-DOTNET_SCRIPT=$(mktemp /tmp/dotnet-install-XXXXXX.sh)
-curl -fsSL https://dot.net/v1/dotnet-install.sh -o "$DOTNET_SCRIPT"
-chmod +x "$DOTNET_SCRIPT"
-
-for DOTNET_CHANNEL in "8.0" "10.0"; do
-    MAJOR="${DOTNET_CHANNEL%%.*}"
-    DOTNET_VERSION_INSTALLED=$(find "$DOTNET_INSTALL_DIR/sdk" -maxdepth 1 -name "${MAJOR}.*" 2>/dev/null | head -1 || echo "")
-    if [ -z "$DOTNET_VERSION_INSTALLED" ]; then
-        echo "==> Installing .NET SDK $DOTNET_CHANNEL..."
-        "$DOTNET_SCRIPT" --channel "$DOTNET_CHANNEL" --install-dir "$DOTNET_INSTALL_DIR"
-    else
-        echo "==> .NET SDK $DOTNET_CHANNEL already installed"
-    fi
-done
-
-rm -f "$DOTNET_SCRIPT"
-
-echo ""
-echo "==> Linux package installation complete!"
+echo "==> CLI tools complete!"

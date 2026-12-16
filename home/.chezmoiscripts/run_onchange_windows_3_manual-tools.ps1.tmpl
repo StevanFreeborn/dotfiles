@@ -1,0 +1,164 @@
+#!/usr/bin/env pwsh
+# run_onchange_windows_3_manual-tools.ps1.tmpl
+# Installs tools that are not available (or not suitable) from winget.
+
+if ($env:OS -ne "Windows_NT") { exit 0 }
+
+$ErrorActionPreference = "Continue"
+$script:Failures = 0
+
+$LocalBin = Join-Path $env:USERPROFILE ".local\bin"
+
+if (-not (Test-Path $LocalBin)) {
+    New-Item -ItemType Directory -Force $LocalBin | Out-Null
+}
+
+# Ensure ~/.local/bin is in the user PATH
+$userPath = [System.Environment]::GetEnvironmentVariable("PATH", "User")
+
+if ($userPath -notlike "*$LocalBin*") {
+    [System.Environment]::SetEnvironmentVariable("PATH", "$userPath;$LocalBin", "User")
+    $env:PATH = "$env:PATH;$LocalBin"
+    Write-Host "    Added $LocalBin to user PATH." -ForegroundColor Green
+}
+
+function Install-GitHubBinary {
+    param(
+        [string]$Name,
+        [string]$Repo,
+        [string]$AssetPattern,
+        [string]$BinaryName = "$Name.exe"
+    )
+
+    $BinPath = Join-Path $LocalBin $BinaryName
+    if (Test-Path $BinPath) {
+        Write-Host "  $Name already installed" -ForegroundColor DarkGray
+        return
+    }
+
+    Write-Host "  Installing $Name..." -NoNewline
+    try {
+        $release = Invoke-RestMethod "https://api.github.com/repos/$Repo/releases/latest"
+        $asset = $release.assets | Where-Object { $_.name -like $AssetPattern } | Select-Object -First 1
+        if (-not $asset) { throw "No matching asset found for pattern: $AssetPattern" }
+
+        $tmpZip = Join-Path $env:TEMP "$Name-$($release.tag_name).zip"
+        $tmpDir = Join-Path $env:TEMP "$Name-$($release.tag_name)"
+        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $tmpZip -UseBasicParsing
+        Expand-Archive -Path $tmpZip -DestinationPath $tmpDir -Force
+        $exe = Get-ChildItem -Recurse $tmpDir -Filter $BinaryName | Select-Object -First 1
+        Copy-Item $exe.FullName $BinPath
+        Remove-Item $tmpZip -Force
+        Remove-Item $tmpDir -Recurse -Force
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
+    }
+}
+
+Write-Host ""
+Write-Host "==> Installing manual (non-winget) packages..." -ForegroundColor Cyan
+
+# PowerShell 7 — portable ZIP, deliberately not the Store/winget MSIX build.
+#
+# The MSIX build only exposes pwsh through an app execution alias in
+# %LOCALAPPDATA%\Microsoft\WindowsApps. libuv cannot stat reparse-point aliases,
+# so vim.fn.executable("pwsh") is 0 and Neovim falls back to Windows PowerShell
+# 5.1. The ZIP distribution is a normal executable on PATH.
+$PwshVersion = "7.7.0"
+$PwshDir = Join-Path $env:LOCALAPPDATA "Programs\PowerShell\7"
+$PwshExe = Join-Path $PwshDir "pwsh.exe"
+
+if (-not (Test-Path $PwshExe)) {
+    Write-Host "  Installing PowerShell $PwshVersion (portable)..." -NoNewline
+    try {
+        $pwshZip = Join-Path $env:TEMP "PowerShell-$PwshVersion-win-x64.zip"
+        $pwshUrl = "https://github.com/PowerShell/PowerShell/releases/download/v$PwshVersion/PowerShell-$PwshVersion-win-x64.zip"
+        Invoke-WebRequest -Uri $pwshUrl -OutFile $pwshZip -UseBasicParsing
+        New-Item -ItemType Directory -Force $PwshDir | Out-Null
+        Expand-Archive -Path $pwshZip -DestinationPath $PwshDir -Force
+        Remove-Item $pwshZip -Force
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
+    }
+} else {
+    Write-Host "  PowerShell $PwshVersion (portable) already installed" -ForegroundColor DarkGray
+}
+
+# Drop PATH entries left behind by old Store builds of PowerShell and make sure
+# the portable install is first, so "pwsh" resolves to a real executable.
+if (Test-Path $PwshExe) {
+    $stalePwshPath = '\\WindowsApps\\Microsoft\.PowerShell_'
+    $userPathNow = [Environment]::GetEnvironmentVariable("PATH", "User")
+    $pathEntries = $userPathNow -split ';' | Where-Object { $_ -and $_.Trim() -ne '' }
+    $keptEntries = $pathEntries | Where-Object {
+        $_ -notmatch $stalePwshPath -and $_.TrimEnd('\') -ne $PwshDir.TrimEnd('\')
+    }
+    $desiredPath = (@($PwshDir) + $keptEntries) -join ';'
+
+    if ($desiredPath -ne $userPathNow) {
+        [Environment]::SetEnvironmentVariable("PATH", $desiredPath, "User")
+        Write-Host "    Updated user PATH for PowerShell." -ForegroundColor Green
+        $env:PATH = "$PwshDir;$env:PATH"
+    }
+}
+
+# watchexec — https://github.com/watchexec/watchexec
+Install-GitHubBinary -Name "watchexec" -Repo "watchexec/watchexec" -AssetPattern "*x86_64-pc-windows-msvc.zip"
+
+# tree-sitter CLI (required by nvim-treesitter main) — https://github.com/tree-sitter/tree-sitter
+Install-GitHubBinary -Name "tree-sitter" -Repo "tree-sitter/tree-sitter" -AssetPattern "tree-sitter-cli-windows-x64.zip" -BinaryName "tree-sitter.exe"
+
+# Antigravity CLI — https://antigravity.google/cli/
+if (-not (Get-Command agy -ErrorAction SilentlyContinue) -and -not (Test-Path "$LocalBin\agy.exe")) {
+    Write-Host "  Installing Antigravity CLI..." -NoNewline
+    try {
+        irm https://antigravity.google/cli/install.ps1 | iex
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
+    }
+} else {
+    Write-Host "  Antigravity CLI already installed" -ForegroundColor DarkGray
+}
+
+# termato — https://github.com/StevanFreeborn/termato
+if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
+    Write-Host "  Installing termato..." -NoNewline
+    try {
+        irm https://github.com/StevanFreeborn/termato/releases/latest/download/termato-installer.ps1 | iex
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
+    }
+} else {
+    Write-Host "  termato already installed" -ForegroundColor DarkGray
+}
+
+# Gitea CLI (gt) — https://gitea.com/gitea/cli
+$GtExe = Join-Path $env:LOCALAPPDATA "Programs\gitea-cli\gt.exe"
+if (-not (Get-Command gt -ErrorAction SilentlyContinue) -and -not (Test-Path $GtExe)) {
+    Write-Host "  Installing Gitea CLI (gt)..." -NoNewline
+    $prevErrorAction = $ErrorActionPreference
+    try {
+        irm https://gitea.com/gitea/cli/raw/branch/main/scripts/install.ps1 | iex
+        Write-Host " done" -ForegroundColor Green
+    } catch {
+        Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
+    } finally {
+        $ErrorActionPreference = $prevErrorAction
+    }
+} else {
+    Write-Host "  Gitea CLI (gt) already installed" -ForegroundColor DarkGray
+}
+
+if ($script:Failures -gt 0) {
+    Write-Host "==> Completed with failures; review the output above." -ForegroundColor Red
+    exit 1
+}
