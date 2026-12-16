@@ -9,6 +9,11 @@
 
 set -euo pipefail
 
+if [ "$(uname -s)" != "Linux" ]; then
+    echo "Skipping: Linux only."
+    exit 0
+fi
+
 CHEZMOI_SOURCE_DIR="{{ .chezmoi.sourceDir }}"
 
 echo "==> Updating apt package index..."
@@ -35,7 +40,6 @@ if ! command -v go &>/dev/null || [[ "$(go version 2>/dev/null | awk '{print $3}
     sudo rm -rf /usr/local/go
     sudo tar -C /usr/local -xzf /tmp/go.tar.gz
     rm /tmp/go.tar.gz
-    echo "export PATH=\$PATH:/usr/local/go/bin" >> "$HOME/.zshenv"
 else
     echo "==> Go already installed"
 fi
@@ -241,8 +245,6 @@ fi
 if ! command -v deno &>/dev/null; then
     echo "==> Installing Deno..."
     curl -fsSL https://deno.land/install.sh | sh -s -- -y
-    echo 'export DENO_INSTALL="$HOME/.deno"' >> "$HOME/.zshenv"
-    echo 'export PATH="$DENO_INSTALL/bin:$PATH"' >> "$HOME/.zshenv"
 else
     echo "==> Deno already installed"
 fi

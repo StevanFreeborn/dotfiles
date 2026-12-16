@@ -1,20 +1,28 @@
 # ~/.zshenv — managed by chezmoi
 # Loaded for ALL zsh sessions (login, interactive, scripts).
-# Keep this minimal — only environment variable exports that must be available everywhere.
-
-# Go
-[ -d "/usr/local/go/bin" ] && export PATH="$PATH:/usr/local/go/bin"
+# Keep this minimal: only environment that must exist everywhere.
 
 # Local bin
 export PATH="$HOME/.local/bin:$PATH"
 
+# Go
+if [ -d /usr/local/go/bin ]; then
+    export PATH="$PATH:/usr/local/go/bin"
+fi
+
 # Rust / cargo
-[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
+if [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi
 
 # .NET
-[ -d "$HOME/.dotnet" ] && export DOTNET_ROOT="$HOME/.dotnet" && export PATH="$PATH:$HOME/.dotnet"
-. "$HOME/.cargo/env"
-export PATH=$PATH:/usr/local/go/bin
-export DENO_INSTALL="$HOME/.deno"
-export PATH="$DENO_INSTALL/bin:$PATH"
-export PATH=$PATH:/usr/local/go/bin
+if [ -d "$HOME/.dotnet" ]; then
+    export DOTNET_ROOT="$HOME/.dotnet"
+    export PATH="$PATH:$HOME/.dotnet"
+fi
+
+# Deno
+if [ -d "$HOME/.deno" ]; then
+    export DENO_INSTALL="$HOME/.deno"
+    export PATH="$DENO_INSTALL/bin:$PATH"
+fi

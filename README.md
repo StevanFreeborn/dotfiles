@@ -6,18 +6,16 @@ Managed with **[chezmoi](https://www.chezmoi.io/)** — cross-platform, idempote
 
 ## What's managed
 
-| Config                 | Windows path                                                         | Linux path                                             |
-|------------------------|----------------------------------------------------------------------|--------------------------------------------------------|
-| Git config             | `~/.gitconfig`                                                       | `~/.gitconfig`                                         |
-| SSH config             | `~/.ssh/config`                                                      | `~/.ssh/config`                                        |
-| Neovim                 | `~/AppData/Local/nvim/` *(external)*                                 | `~/.config/nvim/` *(external)*                         |
-| VS Code                | `~/AppData/Roaming/Code/User/`                                       | `~/.config/Code/User/`                                 |
-| Windows Terminal       | `~/AppData/Local/Packages/Microsoft.WindowsTerminal_.../LocalState/` | N/A                                                    |
-| PowerShell profile     | `~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1`            | N/A                                                    |
-| Zsh config (Oh My Zsh) | N/A                                                                  | `~/.zshrc`, `~/.zshenv`                                |
-| Oh My Zsh custom theme | N/A                                                                  | `~/.oh-my-zsh/custom/themes/lavender-dimmed.zsh-theme` |
-| Oh My Posh theme       | `~/.config/oh-my-posh/theme.omp.json`                                | N/A (Windows only)                                     |
-| WSL config             | `~/.wslconfig`                                                       | N/A                                                    |
+chezmoi applies the right subset for each OS:
+
+- **Shells** - zsh/Oh My Zsh on Linux; the PowerShell profile on Windows.
+- **Terminals and editors** - Windows Terminal, VS Code (Windows), Oh My Posh, and Neovim (managed as an external repo).
+- **Tool configs** - Git, SSH, gitea-cli, pi, opencode, continue, Gemini, and waku (Windows).
+- **Machine setup** - apt/winget package manifests, install scripts, WSL settings, and bootstrap scripts.
+
+Private SSH keys are not stored here; they are pulled from Bitwarden. Public keys and the SSH config are managed.
+
+Machine-specific values have defaults in `.chezmoidata.toml` and can be overridden per machine in `~/.config/chezmoi/chezmoi.toml`.
 
 ## Prerequisites
 

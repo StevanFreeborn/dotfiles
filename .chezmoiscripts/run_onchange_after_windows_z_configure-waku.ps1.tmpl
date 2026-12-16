@@ -3,6 +3,8 @@
 # Runs AFTER packages install and dotfiles apply, so waku/wakuc and keys.conf/wallpaper.png exist.
 # waku_source={{ .waku_source | default "fork" }}
 
+if ($env:OS -ne "Windows_NT") { exit 0 }
+
 $ErrorActionPreference = "Continue"
 
 Write-Host "==> Configuring waku ({{ .waku_source | default "fork" }})..." -ForegroundColor Cyan

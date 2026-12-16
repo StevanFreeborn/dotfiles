@@ -10,6 +10,8 @@
 #   $env:BW_SESSION = bw unlock --raw
 #   chezmoi apply
 
+if ($env:OS -ne "Windows_NT") { exit 0 }
+
 $ErrorActionPreference = "Stop"
 
 Write-Host "==> Setting up SSH keys from Bitwarden..." -ForegroundColor Cyan

@@ -9,9 +9,9 @@ plugins=(
     git
     ssh-agent
     zsh-autosuggestions
-    zsh-syntax-highlighting
     virtualenv
     copypath
+    zsh-syntax-highlighting
 )
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#b39cd0"
@@ -75,9 +75,12 @@ export PYTHONIOENCODING="utf-8"
 
 
 
-# Added by Antigravity CLI installer
-export PATH="/home/stevan/.local/bin:$PATH"
-
 # opencode
-export PATH=/home/stevan/.opencode/bin:$PATH
-. "/home/stevan/.deno/env"
+if [ -d "$HOME/.opencode/bin" ]; then
+    export PATH="$HOME/.opencode/bin:$PATH"
+fi
+
+# Deno (written by the Deno installer)
+if [ -f "$HOME/.deno/env" ]; then
+    . "$HOME/.deno/env"
+fi

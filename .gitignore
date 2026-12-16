@@ -1,2 +1,14 @@
-# Don't commit local chezmoi state files
+# Local chezmoi state and secrets
 *.age
+.env
+.env.*
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

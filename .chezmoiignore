@@ -20,13 +20,19 @@ AppData/Local/nvim/.exe/**
 README.md
 packages
 scripts
+docs
+.editorconfig
+.pre-commit-config.yaml
+.gitea
+.github
 .gitattributes
 .gitignore
 
 # Windows-only paths — skip on Linux
 {{ if ne .chezmoi.os "windows" }}
 AppData/**
-dot_wslconfig
+.wslconfig
+.local/bin/remote-pi-setup.ps1
 Documents/**
 .config/waku/**
 {{ end }}

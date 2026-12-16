@@ -1,0 +1,14 @@
+# Repo-wide defaults for machine-specific values.
+# Override any key per machine in ~/.config/chezmoi/chezmoi.toml:
+#
+#   [data]
+#   ollama_host = "localhost"
+#   wsl_memory = "8GB"
+#   wsl_processors = 4
+
+# Ollama server used by the continue and pi configs.
+ollama_host = "zephyrus.freeborn.cloud"
+
+# WSL2 resource limits written to ~/.wslconfig.
+wsl_memory = "4GB"
+wsl_processors = 2

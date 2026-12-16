@@ -1,5 +1,5 @@
 # Linux apt packages
-# These are installed via: sudo apt-get install -y $(cat linux.txt | grep -v '^#' | tr '\n' ' ')
+# These are installed via: sudo apt-get install -y $(grep -v '^#' packages/linux.txt | tr '\n' ' ')
 
 # Core utilities
 build-essential

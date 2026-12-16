@@ -3,7 +3,7 @@
   "providers": {
     "ollama": {
       "name": "Ollama",
-      "baseUrl": "http://zephyrus.freeborn.cloud:11434/v1",
+      "baseUrl": "http://{{ .ollama_host }}:11434/v1",
       "api": "openai-completions",
       "apiKey": "ollama",
       "compat": {

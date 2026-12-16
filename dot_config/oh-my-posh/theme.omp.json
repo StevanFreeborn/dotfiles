@@ -37,7 +37,7 @@
           ],
           "properties": {
             "shell": "pwsh",
-            "command": "dotnet C:/Users/sfree/Repositories/viewer-count-fetcher/index.cs"
+            "command": "dotnet $env:USERPROFILE/Repositories/viewer-count-fetcher/index.cs"
           },
           "cache": {
             "duration": "30s",

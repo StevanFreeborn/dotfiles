@@ -3,6 +3,8 @@
 # Installs PowerShell modules and configures the shell environment.
 # This script runs once (unless deleted from ~/.local/share/chezmoi).
 
+if ($env:OS -ne "Windows_NT") { exit 0 }
+
 $ErrorActionPreference = "Continue"
 
 Write-Host "==> Configuring PowerShell shell environment..." -ForegroundColor Cyan
@@ -14,7 +16,11 @@ foreach ($module in $modules) {
     if (-not (Get-Module -ListAvailable -Name $module)) {
         Write-Host "  Installing module: $module..." -ForegroundColor Yellow
         Install-Module -Name $module -Force -Scope CurrentUser -SkipPublisherCheck -ErrorAction SilentlyContinue
-        Write-Host "  Installed: $module" -ForegroundColor Green
+        if ($?) {
+            Write-Host "  Installed: $module" -ForegroundColor Green
+        } else {
+            Write-Host "  FAILED: $module" -ForegroundColor Red
+        }
     } else {
         Write-Host "  Module already installed: $module" -ForegroundColor DarkGray
     }

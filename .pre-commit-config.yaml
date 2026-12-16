@@ -1,0 +1,26 @@
+repos:
+  - repo: local
+    hooks:
+      - id: chezmoi-templates
+        name: chezmoi templates
+        entry: bash scripts/check-templates.sh
+        language: system
+        pass_filenames: false
+
+      - id: shellcheck
+        name: shellcheck
+        entry: bash scripts/check-shell.sh
+        language: system
+        pass_filenames: false
+
+      - id: powershell
+        name: PowerShell lint
+        entry: pwsh -NoProfile -File scripts/lint-powershell.ps1
+        language: system
+        pass_filenames: false
+
+      - id: gitleaks
+        name: gitleaks
+        entry: gitleaks protect --staged --redact
+        language: system
+        pass_filenames: false

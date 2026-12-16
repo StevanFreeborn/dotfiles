@@ -8,7 +8,10 @@
 # waku_source={{ .waku_source | default "fork" }}
 # waku_branch=fork
 
+if ($env:OS -ne "Windows_NT") { exit 0 }
+
 $ErrorActionPreference = "Continue"
+$script:Failures = 0
 
 Write-Host "==> Installing packages via winget..." -ForegroundColor Cyan
 
@@ -51,6 +54,7 @@ foreach ($pkg in $packages) {
         $installed++
     } else {
         Write-Host " FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+        $script:Failures++
         $failed++
     }
 }
@@ -63,11 +67,19 @@ Write-Host "==> Package install complete: $installed installed, $skipped already
 # =============================================================================
 
 # 7-Zip and GnuWin32 do not add their binaries to PATH during install.
+# Bitwarden CLI installs under a WinGet package directory that is not on PATH.
+$BitwardenDir = Get-ChildItem (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages") `
+    -Directory -Filter "Bitwarden.CLI_*" -ErrorAction SilentlyContinue |
+    Select-Object -First 1
+
 $ToolPaths = @(
     "C:\Program Files\7-Zip",
     "C:\Program Files (x86)\GnuWin32\bin",
     (Join-Path $env:LOCALAPPDATA "Programs\gitea-cli")
 )
+if ($BitwardenDir) {
+    $ToolPaths += $BitwardenDir.FullName
+}
 
 $userPath = [Environment]::GetEnvironmentVariable("PATH", "User")
 $pathEntries = @($userPath -split ";" | Where-Object { $_ -and $_.Trim() -ne "" })
@@ -131,6 +143,7 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
             Write-Host " done" -ForegroundColor Green
         } else {
             Write-Host " FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+            $script:Failures++
         }
     }
 }
@@ -185,6 +198,7 @@ function Install-GitHubBinary {
         Write-Host " done" -ForegroundColor Green
     } catch {
         Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
     }
 }
 
@@ -213,6 +227,7 @@ if (-not (Test-Path $PwshExe)) {
         Write-Host " done" -ForegroundColor Green
     } catch {
         Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
     }
 } else {
     Write-Host "  PowerShell $PwshVersion (portable) already installed" -ForegroundColor DarkGray
@@ -250,6 +265,7 @@ if (-not (Get-Command agy -ErrorAction SilentlyContinue) -and -not (Test-Path "$
         Write-Host " done" -ForegroundColor Green
     } catch {
         Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
     }
 } else {
     Write-Host "  Antigravity CLI already installed" -ForegroundColor DarkGray
@@ -263,6 +279,7 @@ if (-not (Get-Command termato -ErrorAction SilentlyContinue)) {
         Write-Host " done" -ForegroundColor Green
     } catch {
         Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
     }
 } else {
     Write-Host "  termato already installed" -ForegroundColor DarkGray
@@ -278,6 +295,7 @@ if (-not (Get-Command gt -ErrorAction SilentlyContinue) -and -not (Test-Path $Gt
         Write-Host " done" -ForegroundColor Green
     } catch {
         Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
     } finally {
         $ErrorActionPreference = $prevErrorAction
     }
@@ -321,6 +339,7 @@ if (-not $latestRunId) {
         Write-Host " done" -ForegroundColor Green
     } catch {
         Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
     }
 } else {
     Write-Host "  waku (fork: $wakuBranch, run $installedRunId) already up to date" -ForegroundColor DarkGray
@@ -353,8 +372,14 @@ if (-not (Get-AppxPackage -Name "JanDeDobbeleer.Waku" -ErrorAction SilentlyConti
         Write-Host " done" -ForegroundColor Green
     } catch {
         Write-Host " FAILED: $_" -ForegroundColor Red
+        $script:Failures++
     }
 } else {
     Write-Host "  waku (upstream) already installed" -ForegroundColor DarkGray
 }
 {{- end }}
+
+if ($failed -gt 0 -or $script:Failures -gt 0) {
+    Write-Host "==> Completed with failures; review the output above." -ForegroundColor Red
+    exit 1
+}

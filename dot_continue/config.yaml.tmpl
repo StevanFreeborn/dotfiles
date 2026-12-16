@@ -1,4 +1,4 @@
-name: Zephyrus
+name: {{ .hostname }}
 version: 0.0.1
 schema: v1
 
@@ -6,7 +6,7 @@ models:
   - name: Qwen2.5 Coder 7B
     provider: ollama
     model: qwen2.5-coder:7b
-    apiBase: http://zephyrus.freeborn.cloud:11434
+    apiBase: http://{{ .ollama_host }}:11434
     roles:
       - autocomplete
     defaultCompletionOptions:

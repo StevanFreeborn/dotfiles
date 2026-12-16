@@ -8,7 +8,6 @@
   "permissions": {
     "allow": [
       "command(*)",
-      "edit_file(*)",
       "read_file(*)",
       "read_url(*)",
       "write_file(*)"
@@ -22,10 +21,9 @@
   "showFeedbackSurvey": false,
   "showTips": false,
   "trustedWorkspaces": [
-    "C:/Users/sfree",
-    "c:/users/sfree",
-    "C:\\Users\\sfree",
-    "/home/stevan"
+    {{ .chezmoi.homeDir | quote }}{{ if eq .chezmoi.os "windows" }},
+    {{ .chezmoi.homeDir | lower | quote }},
+    {{ .chezmoi.homeDir | replace "/" "\\" | quote }}{{ end }}
   ],
   "verbosity": "low"
 }
