@@ -29,6 +29,9 @@ These live in `home/dot_ssh/` and are applied by chezmoi.
 | `zenbook_tinker` | `host_tinker_rsa` | RSA | `SHA256:rEec8mJkK/rhF8xWdb3Bo5LItrstTF96uiHMnT2VdFg` | `sfree@zenbook` |
 | `zephyrus` | `host_zephyrus_ed25519` | ED25519 | `SHA256:GloEJmNtTDW1sCw5DWGsZ6drbSnkG2HFxT1CobStpa4` | `sfree@g9` |
 
+> The four keys listed under "Retired keys" appear above for fingerprint
+> lookup only; they are no longer applied.
+
 ## Automation keys
 
 These moved to `ssh/automation/`. They are reference-only and are not applied to any machine.
@@ -65,12 +68,14 @@ Two migration paths:
 
 Do not update Bitwarden until the new names in this repo are approved.
 
-## Unreferenced keys
+## Retired keys
 
-These managed keys are not referenced by `dot_ssh/config`. Decide whether to
-add a Host block for them or retire them:
+These keys are no longer managed. They were moved to `~/.ssh/retired/` locally
+and their Bitwarden items should be deleted, not renamed or re-imported:
 
-- `host_bit_bastion_ed25519`
-- `host_myanalytics_ed25519`
-- `host_ssh_freeborn_cloud_ed25519`
-- `svc_onspring_playwright_rsa`
+- `SSH Key - bit_bastion`
+- `SSH Key - myanalytics.stevanfreeborn.com`
+- `SSH Key - ssh.freeborn.cloud`
+- `SSH Key - onspring_qa_playwright_reports_render`
+
+Delete `~/.ssh/retired/` once you have confirmed nothing still uses them.
