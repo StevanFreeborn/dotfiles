@@ -18,7 +18,6 @@ locally in `~/.config/chezmoi/chezmoi.toml`:
 
 ```toml
 [data]
-ollama_host = "localhost"
 wsl_memory = "8GB"
 wsl_processors = 4
 ssh_keys = ["id_ed25519", "gitea.freeborn.cloud"]
