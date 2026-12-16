@@ -56,7 +56,8 @@ scripts/check-ssh-keys.sh
 pwsh -File scripts/lint-powershell.ps1
 ```
 
-CI runs the same checks.
+CI runs the Linux checks. The PowerShell lint runs in the local pre-commit
+hook, where `pwsh` and PSScriptAnalyzer are available.
 
 ## Recovery
 

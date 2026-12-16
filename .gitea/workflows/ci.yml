@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  linux:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,21 +27,5 @@ jobs:
       - name: Templates
         run: bash scripts/check-templates.sh
 
-  windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install chezmoi
-        shell: bash
-        run: |
-          sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
-      - name: PowerShell lint
-        shell: pwsh
-        run: ./scripts/lint-powershell.ps1
-
-      - name: Templates
-        shell: bash
-        run: bash scripts/check-templates.sh
+# PowerShell lint runs in the local pre-commit hook, where pwsh and
+# PSScriptAnalyzer are available. The Gitea runner only provides Ubuntu images.
