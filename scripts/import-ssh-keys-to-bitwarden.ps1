@@ -9,7 +9,7 @@
 
         "SSH Key - <filename>"
 
-    e.g. "SSH Key - zenbook_tinker", "SSH Key - stevan@freeborn.cloud"
+    e.g. "SSH Key - id_personal_ed25519", "SSH Key - host_gitea_freeborn_cloud_ed25519"
 
     Public keys (.pub files) and non-key files (config, known_hosts) are skipped.
 

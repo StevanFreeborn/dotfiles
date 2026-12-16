@@ -3,7 +3,7 @@
 # Imports SSH private keys from ~/.ssh into Bitwarden as Secure Notes.
 #
 # Creates a Bitwarden Secure Note for each private SSH key using the naming
-# convention "SSH Key - <filename>", e.g. "SSH Key - id_ed25519".
+# convention "SSH Key - <filename>", e.g. "SSH Key - id_personal_ed25519".
 # Public keys (.pub files) and non-key files (config, known_hosts) are skipped.
 #
 # Requires:

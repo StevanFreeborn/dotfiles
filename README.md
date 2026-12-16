@@ -197,7 +197,7 @@ export BW_SESSION=$(bw unlock --raw)
 ### Storing SSH keys in Bitwarden
 
 1. Open Bitwarden and create a **Secure Note** for each SSH private key
-2. Name each note: `SSH Key - <key-filename>` (e.g. `SSH Key - stevan@freeborn.cloud`)
+2. Name each note: `SSH Key - <key-filename>` (for example, `SSH Key - id_personal_ed25519`)
 3. Paste the **private key content** as the note body
 
 The setup script will read these notes and write the keys to `~/.ssh/` with correct permissions (`600`).
