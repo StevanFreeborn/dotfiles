@@ -2,6 +2,11 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultProvider": "ollama",
   "defaultModel": "qwen3.5-32k",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 6400,
+    "keepRecentTokens": 6000
+  },
   "lastChangelogVersion": "1.10.0",
   "packages": [
     "npm:pi-web-access",
