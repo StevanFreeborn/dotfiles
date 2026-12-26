@@ -20,5 +20,17 @@
     "external_directory": {
       "~/**": "allow"
     }
+  },
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://zephyrus.freeborn.cloud:11434/v1"
+      }
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 6000 },
+    "buffer": "20%"
   }
 }

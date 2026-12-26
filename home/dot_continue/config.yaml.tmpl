@@ -3,9 +3,9 @@ version: 0.0.1
 schema: v1
 
 models:
-  - name: Qwen2.5 Coder 7B
+  - name: Qwen2.5 Coder 7B (16k)
     provider: ollama
-    model: qwen2.5-coder:7b
+    model: qwen2.5-coder-16k
     apiBase: http://{{ .ollama_host }}:11434
     roles:
       - autocomplete

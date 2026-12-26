@@ -1,7 +1,7 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultProvider": "ollama",
-  "defaultModel": "qwen3.5-12k",
+  "defaultModel": "qwen3.5-32k",
   "lastChangelogVersion": "1.10.0",
   "packages": [
     "npm:pi-web-access",
